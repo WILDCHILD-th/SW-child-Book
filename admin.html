@@ -195,25 +195,34 @@
         <!-- เนื้อหาหลักของระบบแอดมิน -->
         <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
 
-            <!-- แถบเลือกเมนูหลัก (2 แท็บใหญ่ กดง่ายบนมือถือ) -->
-            <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-white border border-orange-100 shadow-sm mb-6">
+            <!-- แถบเลือกเมนูหลัก (3 แท็บใหญ่ กดง่ายบนมือถือ) -->
+            <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-white border border-orange-100 shadow-sm mb-6">
                 <button
                     type="button"
                     id="tabBtnOrders"
                     onclick="switchAdminTab('orders')"
-                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-ocean-700 text-white shadow transition-all"
+                    class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-extrabold bg-ocean-700 text-white shadow transition-all"
                 >
-                    <span>📦 รายการสั่งซื้อ</span>
-                    <span id="pendingOrdersTabBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-coral-500 text-white font-extrabold">0</span>
+                    <span>📦 ออเดอร์</span>
+                    <span id="pendingOrdersTabBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-coral-500 text-white font-extrabold">0</span>
                 </button>
                 <button
                     type="button"
                     id="tabBtnFiles"
                     onclick="switchAdminTab('files')"
-                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all"
+                    class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all"
                 >
-                    <span>📚 คลังไฟล์หนังสือ</span>
-                    <span id="filesCountTabBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-ocean-100 text-ocean-800 font-bold">0</span>
+                    <span>📚 ไฟล์หนังสือ</span>
+                    <span id="filesCountTabBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-ocean-100 text-ocean-800 font-bold">0</span>
+                </button>
+                <button
+                    type="button"
+                    id="tabBtnPromo"
+                    onclick="switchAdminTab('promo')"
+                    class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all"
+                >
+                    <span>🖼️ ภาพหน้าร้าน</span>
+                    <span id="promoCountTabBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-coral-100 text-coral-600 font-bold">0/6</span>
                 </button>
             </div>
 
@@ -406,6 +415,33 @@
                     <div id="bookLibraryList" class="space-y-3"></div>
                 </div>
 
+            </section>
+
+            <!-- ==================== TAB 3: จัดการภาพหน้าประชาสัมพันธ์ (เก็บใน Google Drive) ==================== -->
+            <section id="promoTabSection" class="hidden space-y-5 animate-fade-slide">
+                <div class="bg-white rounded-[2rem] p-5 sm:p-7 border border-orange-100 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-orange-100">
+                        <div class="flex items-start gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-coral-500 to-orange-500 text-white flex items-center justify-center shadow-md shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">จัดการภาพประชาสัมพันธ์ & QR Code</h2>
+                                <p class="text-xs sm:text-sm text-slate-500">
+                                    อัปโหลดภาพจากมือถือ/คอมได้เลย ระบบจะเก็บลงโฟลเดอร์ <strong class="text-ocean-800">Google Drive</strong> และดึงไปแสดงที่หน้า <strong class="text-coral-600">index.html</strong> และ <strong class="text-coral-600">order.html</strong> อัตโนมัติทันที
+                                </p>
+                            </div>
+                        </div>
+                        <a href="index.html" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-800 border border-ocean-200 text-xs font-extrabold shrink-0 transition-colors">
+                            <span>เปิดดูหน้าประชาสัมพันธ์ ↗</span>
+                        </a>
+                    </div>
+
+                    <!-- ตารางการ์ดอัปโหลดภาพทั้ง 6 ตำแหน่ง -->
+                    <div id="promoSlotsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
             </section>
 
         </main>
@@ -679,47 +715,88 @@
             searchQuery: '',
             orders: [],
             bookFiles: [],
+            promoImages: {},
             selectedOrder: null,
             extraOrderFiles: [], // ไฟล์แถมพิเศษที่แอดมินเพิ่มเฉพาะออเดอร์ใน Modal ส่งเมล
             pendingConfirmCallback: null
         };
 
         /**
-         * ข้อมูลตัวอย่างเริ่มต้นในโหมดทดลอง (Demo Mode)
+         * ตำแหน่งภาพหน้าประชาสัมพันธ์และหน้าสั่งซื้อที่แอดมินจัดการได้ผ่าน Google Drive
          */
+        const PROMO_SLOTS = [
+            {
+                slotKey: 'book2',
+                badge: 'ภาพแนบที่ 2 • หน้าปกหลัก',
+                title: 'หน้าปกหนังสือ 199.- (Hero + ตัวอย่าง 1/4)',
+                desc: 'แสดงที่ส่วนหัวของหน้า index.html, สไลด์ภาพที่ 1 และหน้าสั่งซื้อ order.html',
+                defaultSrc: 'images/book-2.jpg',
+                placeholder: 'https://placehold.co/600x800/0F6F7A/ffffff?text=%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B9%81%E0%B8%99%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88+2%0A%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%81+199.-'
+            },
+            {
+                slotKey: 'book3',
+                badge: 'ภาพแนบที่ 3 • ตัวอย่าง 2/4',
+                title: 'ภาพตัวอย่างเนื้อหาหนังสือ (ภาพที่ 2)',
+                desc: 'แสดงในสไลด์แกลเลอรีตัวอย่างในเล่ม ลำดับที่ 2/4',
+                defaultSrc: 'images/book-3.jpg',
+                placeholder: 'https://placehold.co/600x800/168A96/ffffff?text=%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B9%81%E0%B8%99%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88+3%0A%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87+2/4'
+            },
+            {
+                slotKey: 'book4',
+                badge: 'ภาพแนบที่ 4 • ตัวอย่าง 3/4',
+                title: 'ภาพตัวอย่างเนื้อหาหนังสือ (ภาพที่ 3)',
+                desc: 'แสดงในสไลด์แกลเลอรีตัวอย่างในเล่ม ลำดับที่ 3/4',
+                defaultSrc: 'images/book-4.jpg',
+                placeholder: 'https://placehold.co/600x800/E54220/ffffff?text=%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B9%81%E0%B8%99%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88+4%0A%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87+3/4'
+            },
+            {
+                slotKey: 'book5',
+                badge: 'ภาพแนบที่ 5 • ตัวอย่าง 4/4',
+                title: 'ภาพตัวอย่างเนื้อหาหนังสือ (ภาพที่ 4)',
+                desc: 'แสดงในสไลด์แกลเลอรีตัวอย่างในเล่ม ลำดับที่ 4/4',
+                defaultSrc: 'images/book-5.jpg',
+                placeholder: 'https://placehold.co/600x800/0B4650/ffffff?text=%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B9%81%E0%B8%99%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88+5%0A%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87+4/4'
+            },
+            {
+                slotKey: 'bonus1',
+                badge: 'ภาพแนบที่ 1 • ของแถมฟรี',
+                title: 'เอกสารแถม Social Work CHILD Sessions 1',
+                desc: 'แสดงในโซนของแถมพิเศษสีเขียวน้ำทะเลบนหน้า index.html',
+                defaultSrc: 'images/bonus-1.jpg',
+                placeholder: 'https://placehold.co/600x800/F59E0B/ffffff?text=%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B9%81%E0%B8%99%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88+1%0A%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1+Sessions+1'
+            },
+            {
+                slotKey: 'qrPayment',
+                badge: 'ภาพ QR ชำระเงิน • หน้าสั่งซื้อ',
+                title: 'QR Code สแกนจ่ายเงิน 199 บาท',
+                desc: 'แสดงในขั้นตอนที่ 3 ของหน้า order.html สำหรับลูกค้าสแกนโอนเงิน',
+                defaultSrc: 'images/qr-payment.jpg',
+                placeholder: 'https://placehold.co/600x600/EFF9FA/08333B?text=QR+CODE+199.-'
+            }
+        ];
+
         const DEFAULT_DEMO_BOOKS = [
             {
-                fileId: 'BOOK-MAIN-01',
+                fileId: 'BOOK-DEMO-01',
                 title: 'คู่มือ “ผู้ปกครอง” ฉบับนักสังคมสงเคราะห์: เลี้ยงลูกให้รอดในสังคมยุคใหม่ (PDF)',
-                fileName: 'Parenting_Guide_SocialWorker_WILDCHILD.pdf',
+                fileName: 'Parent_Manual_SocialWork_199.pdf',
                 category: 'MAIN',
                 uploadMode: 'UPLOAD',
                 sizeLabel: '8.4 MB',
                 driveUrl: 'https://drive.google.com/',
                 isDefault: true,
-                createdAt: '18/12/2026 09:00'
+                createdAt: '18/12/2026 10:00'
             },
             {
-                fileId: 'BOOK-BONUS-01',
-                title: 'เอกสารของแถมพิเศษ: Social Work CHILD Sessions 1 (PDF)',
+                fileId: 'BOOK-DEMO-02',
+                title: 'ของแถมพิเศษ: เอกสาร Social Work CHILD Sessions 1 (PDF)',
                 fileName: 'Social_Work_CHILD_Sessions_1.pdf',
                 category: 'BONUS',
                 uploadMode: 'UPLOAD',
-                sizeLabel: '4.2 MB',
+                sizeLabel: '4.1 MB',
                 driveUrl: 'https://drive.google.com/',
                 isDefault: true,
-                createdAt: '18/12/2026 09:05'
-            },
-            {
-                fileId: 'BOOK-EXTRA-01',
-                title: 'เอกสารเสริม: แบบเช็กลิสต์สื่อสารเชิงบวกกับลูก (ไฟล์ใหญ่ส่งแบบลิงก์ Drive)',
-                fileName: 'Positive_Communication_Worksheet.pdf',
-                category: 'EXTRA',
-                uploadMode: 'DRIVE_LINK',
-                sizeLabel: 'ลิงก์ Google Drive',
-                driveUrl: 'https://drive.google.com/',
-                isDefault: false,
-                createdAt: '18/12/2026 09:10'
+                createdAt: '18/12/2026 10:05'
             }
         ];
 
@@ -855,12 +932,15 @@
                     localStorage.setItem('wildchild_demo_books', JSON.stringify(storedBooks));
                 }
 
+                const storedPromo = JSON.parse(localStorage.getItem('wildchild_demo_promo_images') || '{}');
+
                 return {
                     orders: Array.from(mergedMap.values()),
-                    files: storedBooks
+                    files: storedBooks,
+                    promoImages: storedPromo && typeof storedPromo === 'object' ? storedPromo : {}
                 };
             } catch (err) {
-                return { orders: [...DEFAULT_DEMO_ORDERS], files: [...DEFAULT_DEMO_BOOKS] };
+                return { orders: [...DEFAULT_DEMO_ORDERS], files: [...DEFAULT_DEMO_BOOKS], promoImages: {} };
             }
         }
 
@@ -868,6 +948,7 @@
             try {
                 localStorage.setItem('wildchild_demo_orders', JSON.stringify(adminState.orders));
                 localStorage.setItem('wildchild_demo_books', JSON.stringify(adminState.bookFiles));
+                localStorage.setItem('wildchild_demo_promo_images', JSON.stringify(adminState.promoImages || {}));
             } catch (err) {
                 console.warn('Demo storage save warning:', err);
             }
@@ -973,6 +1054,7 @@
                     const demoData = loadDemoStorage();
                     adminState.orders = demoData.orders;
                     adminState.bookFiles = demoData.files;
+                    adminState.promoImages = demoData.promoImages || {};
                 } else {
                     const url = `${getGasUrl()}?action=adminGetData&adminKey=${encodeURIComponent(adminState.adminKey)}`;
                     const response = await fetch(url, { method: 'GET', redirect: 'follow' });
@@ -989,11 +1071,13 @@
 
                     adminState.orders = Array.isArray(data.orders) ? data.orders : [];
                     adminState.bookFiles = Array.isArray(data.files) ? data.files : [];
+                    adminState.promoImages = (data.promoImages && typeof data.promoImages === 'object') ? data.promoImages : {};
                 }
 
                 renderDashboardStats();
                 renderOrdersList();
                 renderBookLibrary();
+                renderPromoImagesManager();
 
                 if (showFeedback) showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
             } catch (err) {
@@ -1013,20 +1097,19 @@
         function switchAdminTab(tabName) {
             adminState.activeTab = tabName;
             const isOrders = tabName === 'orders';
+            const isFiles = tabName === 'files';
+            const isPromo = tabName === 'promo';
 
             document.getElementById('ordersTabSection').classList.toggle('hidden', !isOrders);
-            document.getElementById('filesTabSection').classList.toggle('hidden', isOrders);
+            document.getElementById('filesTabSection').classList.toggle('hidden', !isFiles);
+            document.getElementById('promoTabSection').classList.toggle('hidden', !isPromo);
 
-            const btnOrders = document.getElementById('tabBtnOrders');
-            const btnFiles = document.getElementById('tabBtnFiles');
+            const activeCls = 'flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-extrabold bg-ocean-700 text-white shadow transition-all';
+            const inactiveCls = 'flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all';
 
-            if (isOrders) {
-                btnOrders.className = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-ocean-700 text-white shadow transition-all';
-                btnFiles.className = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all';
-            } else {
-                btnFiles.className = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-ocean-700 text-white shadow transition-all';
-                btnOrders.className = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all';
-            }
+            document.getElementById('tabBtnOrders').className = isOrders ? activeCls : inactiveCls;
+            document.getElementById('tabBtnFiles').className = isFiles ? activeCls : inactiveCls;
+            document.getElementById('tabBtnPromo').className = isPromo ? activeCls : inactiveCls;
         }
 
         function normalizeOrderStatus(raw) {
@@ -1056,6 +1139,8 @@
 
             document.getElementById('pendingOrdersTabBadge').textContent = pendingCount;
             document.getElementById('filesCountTabBadge').textContent = adminState.bookFiles.length;
+            const uploadedPromoCount = PROMO_SLOTS.filter(s => Boolean(adminState.promoImages && adminState.promoImages[s.slotKey])).length;
+            document.getElementById('promoCountTabBadge').textContent = `${uploadedPromoCount}/${PROMO_SLOTS.length}`;
         }
 
         function setOrderFilter(status) {
@@ -1877,6 +1962,312 @@
                             await loadAdminDashboard(false);
                             showToast('ลบไฟล์ออกจากคลังเรียบร้อยแล้ว');
                         }
+                    } catch (err) {
+                        showToast(`เกิดข้อผิดพลาด: ${err.message}`);
+                    }
+                }
+            });
+        }
+
+        /**
+         * ======================================================================
+         * 8.5 จัดการภาพประชาสัมพันธ์ & QR Code (เก็บใน Google Drive) (Tab 3)
+         * ======================================================================
+         */
+        function compressPromoImage(file, maxDimension = 1400, quality = 0.86) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์ภาพได้'));
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onerror = () => {
+                        const raw = String(event.target.result || '');
+                        resolve({
+                            dataUrl: raw,
+                            base64: raw.split(',')[1] || '',
+                            mimeType: file.type || 'image/jpeg'
+                        });
+                    };
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width >= height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve({
+                            dataUrl,
+                            base64: dataUrl.split(',')[1] || '',
+                            mimeType: 'image/jpeg'
+                        });
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPromoImagesManager() {
+            const grid = document.getElementById('promoSlotsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            PROMO_SLOTS.forEach(slot => {
+                const saved = (adminState.promoImages && adminState.promoImages[slot.slotKey]) || null;
+                const previewSrc = saved ? saved.imageUrl : slot.defaultSrc;
+                const fallbackSrc = (saved && saved.fallbackUrl) ? saved.fallbackUrl : slot.placeholder;
+                const isDriveSaved = Boolean(saved);
+
+                const card = document.createElement('article');
+                card.className = `rounded-3xl border-2 ${isDriveSaved ? 'border-emerald-200 bg-emerald-50/20' : 'border-orange-100 bg-cream/50'} overflow-hidden flex flex-col shadow-sm`;
+                card.innerHTML = `
+                    <div class="relative bg-slate-100 aspect-[4/3] overflow-hidden border-b border-orange-100">
+                        <img
+                            src="${escapeHtml(previewSrc)}"
+                            alt="${escapeHtml(slot.title)}"
+                            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(fallbackSrc)}';}else{this.onerror=null;this.src='${escapeHtml(slot.placeholder)}';}"
+                            class="w-full h-full object-contain bg-white"
+                        >
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-ocean-900/85 text-white text-[10px] font-bold backdrop-blur-sm">
+                            ${escapeHtml(slot.badge)}
+                        </span>
+                        <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-xl text-[10px] font-extrabold ${isDriveSaved ? 'bg-emerald-500 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'}">
+                            ${isDriveSaved ? '✓ เก็บใน Drive แล้ว' : 'ภาพเริ่มต้น'}
+                        </span>
+                    </div>
+
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-ocean-900 leading-snug">${escapeHtml(slot.title)}</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${escapeHtml(slot.desc)}</p>
+                            ${saved ? `
+                                <p class="text-[11px] text-emerald-700 font-semibold mt-1.5">
+                                    อัปเดตล่าสุด: ${escapeHtml(saved.updatedAt || '-')}
+                                    ${saved.driveUrl && saved.driveUrl.startsWith('http') ? ` • <a href="${escapeHtml(saved.driveUrl)}" target="_blank" class="underline text-ocean-700">เปิดใน Drive ↗</a>` : ''}
+                                </p>
+                            ` : ''}
+                        </div>
+
+                        <div class="space-y-2">
+                            <input
+                                type="file"
+                                id="promoFileInput_${slot.slotKey}"
+                                accept="image/*"
+                                onchange="handlePromoFileSelect('${slot.slotKey}', this)"
+                                class="hidden"
+                            >
+
+                            <div class="flex gap-2">
+                                <label
+                                    for="promoFileInput_${slot.slotKey}"
+                                    id="promoUploadBtn_${slot.slotKey}"
+                                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-teal-600 hover:from-ocean-700 hover:to-teal-700 text-white text-xs font-extrabold cursor-pointer shadow-sm transition-all"
+                                >
+                                    <span>📤 ${isDriveSaved ? 'เปลี่ยนภาพ' : 'อัปโหลดภาพ'}</span>
+                                </label>
+
+                                <button
+                                    type="button"
+                                    onclick="togglePromoLinkBox('${slot.slotKey}')"
+                                    class="px-3 py-2.5 rounded-xl bg-white hover:bg-ocean-50 border border-ocean-200 text-ocean-800 text-xs font-bold transition-colors"
+                                >
+                                    🔗 ลิงก์
+                                </button>
+
+                                ${isDriveSaved ? `
+                                    <button
+                                        type="button"
+                                        onclick="requestDeletePromoImage('${slot.slotKey}', '${escapeHtml(slot.title)}')"
+                                        class="px-2.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 text-xs font-bold transition-colors"
+                                        title="ลบและกลับไปใช้ภาพเริ่มต้น"
+                                    >
+                                        ลบ
+                                    </button>
+                                ` : ''}
+                            </div>
+
+                            <!-- กล่องวางลิงก์ Google Drive แบบพับเปิด-ปิด -->
+                            <div id="promoLinkBox_${slot.slotKey}" class="hidden p-2.5 rounded-xl bg-white border border-ocean-200 space-y-2">
+                                <input
+                                    type="url"
+                                    id="promoLinkInput_${slot.slotKey}"
+                                    placeholder="วางลิงก์แชร์ภาพจาก Google Drive..."
+                                    class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-ocean-500"
+                                >
+                                <button
+                                    type="button"
+                                    onclick="savePromoDriveLink('${slot.slotKey}')"
+                                    class="w-full py-2 rounded-lg bg-coral-500 hover:bg-coral-600 text-white text-xs font-extrabold transition-colors"
+                                >
+                                    บันทึกลิงก์ Drive นี้
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function togglePromoLinkBox(slotKey) {
+            const el = document.getElementById(`promoLinkBox_${slotKey}`);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        async function handlePromoFileSelect(slotKey, inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG)');
+                inputEl.value = '';
+                return;
+            }
+
+            if (file.size > 15 * 1024 * 1024) {
+                showToast('ขนาดภาพใหญ่เกิน 15MB กรุณาเลือกภาพที่เล็กลง');
+                inputEl.value = '';
+                return;
+            }
+
+            const btnLabel = document.getElementById(`promoUploadBtn_${slotKey}`);
+            if (btnLabel) btnLabel.innerHTML = '<span>⏳ กำลังอัปโหลดเข้า Drive...</span>';
+
+            try {
+                const compressed = await compressPromoImage(file);
+
+                if (!isGasConfigured()) {
+                    await new Promise(r => setTimeout(r, 500));
+                    adminState.promoImages[slotKey] = {
+                        slotKey,
+                        fileName: file.name,
+                        imageUrl: compressed.dataUrl,
+                        fallbackUrl: compressed.dataUrl,
+                        driveUrl: '',
+                        updatedAt: formatThaiDateTime()
+                    };
+                    saveDemoStorage();
+                } else {
+                    const res = await fetch(getGasUrl(), {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'adminSavePromoImage',
+                            adminKey: adminState.adminKey,
+                            slotKey,
+                            uploadMode: 'UPLOAD',
+                            fileName: file.name,
+                            mimeType: compressed.mimeType,
+                            imageBase64: compressed.base64
+                        })
+                    });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.message || 'อัปโหลดภาพไม่สำเร็จ');
+                    adminState.promoImages[slotKey] = data.image;
+                }
+
+                renderDashboardStats();
+                renderPromoImagesManager();
+                showToast('บันทึกภาพลง Google Drive และอัปเดตหน้าประชาสัมพันธ์เรียบร้อยแล้ว!');
+            } catch (err) {
+                console.error('Upload promo image error:', err);
+                showToast(`อัปโหลดไม่สำเร็จ: ${err.message}`);
+                renderPromoImagesManager();
+            } finally {
+                inputEl.value = '';
+            }
+        }
+
+        async function savePromoDriveLink(slotKey) {
+            const input = document.getElementById(`promoLinkInput_${slotKey}`);
+            const driveUrl = input ? input.value.trim() : '';
+            if (!driveUrl || !driveUrl.startsWith('http')) {
+                showToast('กรุณาวางลิงก์ Google Drive ที่ถูกต้อง (ขึ้นต้นด้วย https://)');
+                return;
+            }
+
+            try {
+                showToast('กำลังบันทึกลิงก์ภาพจาก Google Drive...');
+                if (!isGasConfigured()) {
+                    adminState.promoImages[slotKey] = {
+                        slotKey,
+                        fileName: 'Drive Link',
+                        imageUrl: driveUrl,
+                        fallbackUrl: driveUrl,
+                        driveUrl,
+                        updatedAt: formatThaiDateTime()
+                    };
+                    saveDemoStorage();
+                } else {
+                    const res = await fetch(getGasUrl(), {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'adminSavePromoImage',
+                            adminKey: adminState.adminKey,
+                            slotKey,
+                            uploadMode: 'DRIVE_LINK',
+                            driveUrl
+                        })
+                    });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.message || 'บันทึกลิงก์ไม่สำเร็จ');
+                    adminState.promoImages[slotKey] = data.image;
+                }
+
+                renderDashboardStats();
+                renderPromoImagesManager();
+                showToast('บันทึกลิงก์ภาพประชาสัมพันธ์เรียบร้อยแล้ว!');
+            } catch (err) {
+                showToast(`เกิดข้อผิดพลาด: ${err.message}`);
+            }
+        }
+
+        function requestDeletePromoImage(slotKey, title) {
+            showConfirmModal({
+                title: 'รีเซ็ตภาพประชาสัมพันธ์',
+                message: `ต้องการลบภาพที่ตั้งค่าไว้สำหรับ "${title}" เพื่อให้กลับไปใช้ภาพเริ่มต้นใช่หรือไม่?`,
+                confirmText: 'ยืนยันลบ',
+                confirmBtnClass: 'bg-red-600 hover:bg-red-700',
+                showNoteInput: false,
+                onConfirm: async () => {
+                    try {
+                        if (!isGasConfigured()) {
+                            delete adminState.promoImages[slotKey];
+                            saveDemoStorage();
+                        } else {
+                            const res = await fetch(getGasUrl(), {
+                                method: 'POST',
+                                redirect: 'follow',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify({
+                                    action: 'adminDeletePromoImage',
+                                    adminKey: adminState.adminKey,
+                                    slotKey
+                                })
+                            });
+                            const data = await res.json();
+                            if (!data.success) throw new Error(data.message || 'ลบภาพไม่สำเร็จ');
+                            delete adminState.promoImages[slotKey];
+                        }
+                        renderDashboardStats();
+                        renderPromoImagesManager();
+                        showToast('รีเซ็ตภาพประชาสัมพันธ์เรียบร้อยแล้ว');
                     } catch (err) {
                         showToast(`เกิดข้อผิดพลาด: ${err.message}`);
                     }
