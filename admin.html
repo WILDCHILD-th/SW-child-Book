@@ -219,82 +219,78 @@
                     type="button"
                     id="tabBtnPromo"
                     onclick="switchAdminTab('promo')"
-            <!-- ==================== TAB 3: จัดการภาพหน้าประชาสัมพันธ์ & ตั้งค่าบัญชีรับเงิน ==================== -->
-            <section id="promoTabSection" class="hidden space-y-5 animate-fade-slide">
+                    class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all"
+                >
+                    <span>🖼️ ภาพหน้าร้าน</span>
+                    <span id="promoCountTabBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-sunny-100 text-amber-800 font-bold">0/6</span>
+                </button>
+            </div>
 
-                <!-- การ์ดตั้งค่าบัญชีรับเงิน (แก้ไขได้ทันทีในระบบแอดมิน) -->
-                <div class="bg-white rounded-[2rem] p-5 sm:p-7 border-2 border-ocean-200/80 shadow-sm">
-                    <div class="flex items-start gap-3 pb-4 mb-5 border-b border-orange-100">
-                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
-                            </svg>
-                        </div>
-                        <div class="flex-1">
-                            <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">ตั้งค่าบัญชีรับเงิน (แสดงบนหน้าสั่งซื้อ)</h2>
-                            <p class="text-xs sm:text-sm text-slate-500">
-                                แก้ไขชื่อธนาคาร ชื่อบัญชี และเลขบัญชี/พร้อมเพย์ ได้จากที่นี่ ข้อมูลจะอัปเดตไปที่หน้า <strong class="text-coral-600">order.html</strong> อัตโนมัติทันที
-                            </p>
-                        </div>
+            <!-- ==================== TAB 1: จัดการรายการสั่งซื้อ & ตรวจสลิป ==================== -->
+            <section id="ordersTabSection" class="space-y-5 animate-fade-slide">
+
+                <!-- การ์ดสถิติสรุป 4 ช่อง -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-orange-100 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500">คำสั่งซื้อทั้งหมด</p>
+                        <p id="statTotalOrders" class="mt-1 text-2xl sm:text-3xl font-extrabold text-ocean-900">0</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">รายการในระบบ</p>
                     </div>
-
-                    <form id="adminPaymentConfigForm" class="space-y-4">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div>
-                                <label for="adminBankNameInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
-                                    ธนาคาร / ช่องทาง <span class="text-coral-500">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="adminBankNameInput"
-                                    placeholder="เช่น ธนาคารกสิกรไทย"
-                                    class="w-full px-4 py-3 text-sm font-semibold bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
-                                >
-                            </div>
-
-                            <div>
-                                <label for="adminAccountNameInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
-                                    ชื่อบัญชี <span class="text-coral-500">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="adminAccountNameInput"
-                                    placeholder="เช่น นางสาว สมใจ ใจดี / เพจ WILD CHILD"
-                                    class="w-full px-4 py-3 text-sm font-semibold bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
-                                >
-                            </div>
-
-                            <div>
-                                <label for="adminAccountNumberInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
-                                    เลขบัญชี / พร้อมเพย์ <span class="text-coral-500">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="adminAccountNumberInput"
-                                    placeholder="เช่น 046-3-28420-2"
-                                    class="w-full px-4 py-3 text-sm font-extrabold tracking-wide bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
-                                >
-                            </div>
-                        </div>
-
-                        <div id="paymentConfigAlert" class="hidden p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold"></div>
-
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                            <p id="paymentConfigUpdatedText" class="text-xs text-slate-400 font-medium">
-                                พร้อมแก้ไขข้อมูลบัญชีรับเงิน
-                            </p>
-                            <button
-                                type="submit"
-                                id="savePaymentConfigBtn"
-                                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-sm font-extrabold shadow-md active:scale-[0.98] transition-all disabled:opacity-60"
-                            >
-                                <span>💾 บันทึกข้อมูลบัญชีรับเงิน</span>
-                            </button>
-                        </div>
-                    </form>
+                    <div class="bg-gradient-to-br from-amber-50 to-white rounded-3xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+                        <p class="text-xs font-bold text-amber-800">รอตรวจสลิป / รอส่ง</p>
+                        <p id="statPendingOrders" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-600">0</p>
+                        <p class="text-[11px] text-amber-700/80 mt-0.5">ต้องดำเนินการ</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-4 sm:p-5 border border-emerald-200 shadow-sm">
+                        <p class="text-xs font-bold text-emerald-800">จัดส่งอีเมลแล้ว</p>
+                        <p id="statSentOrders" class="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-600">0</p>
+                        <p class="text-[11px] text-emerald-700/80 mt-0.5">พร้อมใบเสร็จรับเงิน</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-coral-50 to-white rounded-3xl p-4 sm:p-5 border border-coral-200 shadow-sm">
+                        <p class="text-xs font-bold text-coral-600">ยอดขายรวม (บาท)</p>
+                        <p id="statTotalRevenue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-coral-500">0</p>
+                        <p class="text-[11px] text-coral-600/80 mt-0.5">เล่มละ 199 บาท</p>
+                    </div>
                 </div>
 
-                <!-- การ์ดอัปโหลดภาพประชาสัมพันธ์และ QR Code -->
+                <!-- แถบค้นหาและตัวกรองสถานะ -->
+                <div class="bg-white rounded-3xl p-4 border border-orange-100 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                    <div class="relative flex-1">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </span>
+                        <input
+                            type="text"
+                            id="orderSearchInput"
+                            placeholder="ค้นหาด้วยรหัสออเดอร์, ชื่อ, อีเมล หรือเบอร์โทร (08x...)"
+                            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-ocean-500 transition-all"
+                        >
+                    </div>
+
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                        <button type="button" data-filter="ALL" onclick="setOrderFilter('ALL')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-ocean-700 text-white shadow-sm transition-all">ทั้งหมด</button>
+                        <button type="button" data-filter="PENDING" onclick="setOrderFilter('PENDING')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-ocean-50 transition-all">รอตรวจ/รอส่ง</button>
+                        <button type="button" data-filter="SENT" onclick="setOrderFilter('SENT')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-ocean-50 transition-all">ส่งแล้ว</button>
+                        <button type="button" data-filter="REJECTED" onclick="setOrderFilter('REJECTED')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-ocean-50 transition-all">สลิปมีปัญหา</button>
+                    </div>
+                </div>
+
+                <!-- สถานะกำลังโหลด -->
+                <div id="ordersLoadingState" class="hidden py-10 text-center bg-white rounded-3xl border border-orange-100">
+                    <div class="inline-block w-9 h-9 border-4 border-ocean-200 border-t-coral-500 rounded-full animate-spin"></div>
+                    <p class="mt-3 text-sm font-bold text-ocean-900">กำลังโหลดข้อมูลคำสั่งซื้อล่าสุด...</p>
+                </div>
+
+                <!-- รายการคำสั่งซื้อ -->
+                <div id="ordersListContainer" class="space-y-3"></div>
+
+            </section>
+
+            <!-- ==================== TAB 2: คลังไฟล์หนังสือ & ของแถมส่งอัตโนมัติ ==================== -->
+            <section id="filesTabSection" class="hidden space-y-5 animate-fade-slide">
+
                 <div class="bg-white rounded-[2rem] p-5 sm:p-7 border border-orange-100 shadow-sm">
                     <div class="flex items-start gap-3 pb-4 mb-5 border-b border-orange-100">
                         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-coral-500 to-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
@@ -305,7 +301,7 @@
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">เพิ่มไฟล์หนังสือ / ของแถมเข้าคลังส่งอัตโนมัติ</h2>
                             <p class="text-xs sm:text-sm text-slate-500">
-                                เพิ่มได้หลายรายการ เช่น หนังสือหลัก 199.-, เอกสาร Social Work CHILD Sessions 1 หรือเอกสารแถมพิเศษ (หากไฟล์ใหญ่เกิน 20MB ระบบจะส่งเป็นลิงก์ดาวน์โหลด Google Drive ให้อัตโนมัติ)
+                                เพิ่มได้หลายรายการ เช่น หนังสือหลัก 199.-, เอกสาร Social Work CHILD Sessions 1 หรือเอกสารแถมพิเศษ (หากไฟล์ใหญ่เกิน 18MB ระบบจะส่งเป็นลิงก์ดาวน์โหลด Google Drive ให้อัตโนมัติ)
                             </p>
                         </div>
                     </div>
@@ -417,8 +413,82 @@
 
             </section>
 
-            <!-- ==================== TAB 3: จัดการภาพหน้าประชาสัมพันธ์ (เก็บใน Google Drive) ==================== -->
+            <!-- ==================== TAB 3: ตั้งค่าบัญชีรับเงิน & จัดการภาพประชาสัมพันธ์ (เก็บใน Google Drive) ==================== -->
             <section id="promoTabSection" class="hidden space-y-5 animate-fade-slide">
+
+                <!-- การ์ดตั้งค่าบัญชีรับเงิน (แก้ไขได้ทันทีในระบบแอดมิน) -->
+                <div class="bg-white rounded-[2rem] p-5 sm:p-7 border-2 border-ocean-200/80 shadow-sm">
+                    <div class="flex items-start gap-3 pb-4 mb-5 border-b border-orange-100">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">ตั้งค่าบัญชีรับเงิน (แสดงบนหน้าสั่งซื้อ)</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">
+                                แก้ไขชื่อธนาคาร ชื่อบัญชี และเลขบัญชี/พร้อมเพย์ ได้จากที่นี่ ข้อมูลจะอัปเดตไปที่หน้า <strong class="text-coral-600">order.html</strong> อัตโนมัติทันที
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="adminPaymentConfigForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label for="adminBankNameInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
+                                    ธนาคาร / ช่องทาง <span class="text-coral-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="adminBankNameInput"
+                                    placeholder="เช่น ธนาคารกสิกรไทย"
+                                    class="w-full px-4 py-3 text-sm font-semibold bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="adminAccountNameInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
+                                    ชื่อบัญชี <span class="text-coral-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="adminAccountNameInput"
+                                    placeholder="เช่น นางสาว สมใจ ใจดี / เพจ WILD CHILD"
+                                    class="w-full px-4 py-3 text-sm font-semibold bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="adminAccountNumberInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
+                                    เลขบัญชี / พร้อมเพย์ <span class="text-coral-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="adminAccountNumberInput"
+                                    placeholder="เช่น 046-3-28420-2"
+                                    class="w-full px-4 py-3 text-sm font-extrabold tracking-wide bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
+                                >
+                            </div>
+                        </div>
+
+                        <div id="paymentConfigAlert" class="hidden p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <p id="paymentConfigUpdatedText" class="text-xs text-slate-400 font-medium">
+                                พร้อมแก้ไขข้อมูลบัญชีรับเงิน
+                            </p>
+                            <button
+                                type="submit"
+                                id="savePaymentConfigBtn"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-sm font-extrabold shadow-md active:scale-[0.98] transition-all disabled:opacity-60"
+                            >
+                                <span>💾 บันทึกข้อมูลบัญชีรับเงิน</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- การ์ดอัปโหลดภาพประชาสัมพันธ์และ QR Code -->
                 <div class="bg-white rounded-[2rem] p-5 sm:p-7 border border-orange-100 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-orange-100">
                         <div class="flex items-start gap-3">
