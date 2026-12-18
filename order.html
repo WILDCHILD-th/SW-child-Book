@@ -436,20 +436,19 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">ขั้นตอนที่ 3: สแกนจ่ายเงิน & แนบสลิป</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">ชำระยอด <strong class="text-coral-600">199.00 บาท</strong> แล้วอัปโหลดสลิปด้านล่างได้ทันที</p>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">ขั้นตอนที่ 3: สแกน QR ชำระเงิน & แนบสลิป</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">ชำระยอด 199 บาท แล้วแนบภาพสลิปด้านล่างได้ทันที</p>
                     </div>
                 </div>
 
-                <!-- กรอบ QR Code สวยงามเหมือนป้ายพร้อมเพย์ -->
-                <div class="max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-ocean-200 shadow-md bg-white">
-                    <!-- หัวป้าย PromptPay -->
-                    <div class="bg-gradient-to-r from-ocean-800 via-ocean-700 to-teal-600 px-4 py-3 text-center text-white">
-                        <p class="text-xs font-semibold tracking-wider uppercase opacity-90">THAI QR PAYMENT • PROMPTPAY</p>
-                        <p class="text-sm font-extrabold mt-0.5">สแกนชำระค่าหนังสืออีบุ๊ค WILD CHILD</p>
+                <!-- กรอบแสดงภาพ QR Code -->
+                <div class="max-w-sm mx-auto rounded-3xl border-2 border-ocean-200 overflow-hidden shadow-md">
+                    <div class="bg-gradient-to-r from-ocean-800 to-teal-700 px-5 py-3 text-white text-center">
+                        <p class="text-xs font-bold text-sunny-300 tracking-wide">THAI QR PAYMENT • พร้อมเพย์</p>
+                        <p class="text-sm font-extrabold mt-0.5">สแกนเพื่อชำระค่าอีบุ๊ค 199 บาท</p>
                     </div>
 
-                    <!-- ภาพ QR Code (วางไฟล์จริงไว้ที่ images/qr-payment.jpg) -->
+                    <!-- ภาพ QR Code (วางไฟล์จริงไว้ที่ images/qr-payment.jpg หรืออัปโหลดผ่านหน้าแอดมิน) -->
                     <div class="p-5 bg-white text-center">
                         <div class="inline-block p-2.5 rounded-2xl bg-cream border-2 border-dashed border-ocean-200">
                             <img
@@ -459,6 +458,22 @@
                                 onerror="this.onerror=null; this.src='https://placehold.co/500x500/EFF9FA/08333B?text=QR+CODE+%E0%B8%8A%E0%B8%B3%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%0A199+%E0%B8%9A%E0%B8%B2%E0%B8%97%0A(images/qr-payment.jpg)';"
                                 class="w-56 h-56 sm:w-64 sm:h-64 object-contain rounded-xl mx-auto"
                             >
+                        </div>
+
+                        <!-- ปุ่มกดบันทึกภาพ QR Code ลงมือถือ/คอมพิวเตอร์ -->
+                        <div class="mt-3.5">
+                            <button
+                                type="button"
+                                id="saveQrCodeBtn"
+                                onclick="downloadQrCodeImage()"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-ocean-600/20 active:scale-95 transition-all disabled:opacity-60"
+                            >
+                                <svg id="saveQrIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                <span id="saveQrSpinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+                                <span id="saveQrBtnText">บันทึกภาพ QR Code</span>
+                            </button>
                         </div>
 
                         <!-- ยอดที่ต้องโอน -->
@@ -494,7 +509,7 @@
                         </div>
 
                         <p class="mt-3 text-[11px] text-slate-500">
-                            💡 แนะนำบนมือถือ: แคปหน้าจอ QR Code นี้แล้วเปิดแอปธนาคารเพื่อสแกนจ่ายได้เลย
+                            💡 แนะนำบนมือถือ: กดปุ่ม <strong>“บันทึกภาพ QR Code”</strong> ด้านบน หรือแคปหน้าจอแล้วเปิดแอปธนาคารเพื่อสแกนจ่ายได้เลย
                         </p>
                     </div>
                 </div>
@@ -1510,7 +1525,137 @@
         });
 
         /**
-         * ดึงภาพหน้าปกหนังสือและภาพ QR Code จาก Google Drive ที่แอดมินตั้งค่าไว้มาแสดงอัตโนมัติ
+         * เก็บข้อมูลภาพ QR Code ล่าสุด (จาก Google Drive หรือไฟล์ในเครื่อง) เพื่อใช้ตอนกดปุ่มบันทึกภาพ
+         */
+        let currentQrImageMeta = {
+            imageUrl: PAYMENT_CONFIG.qrImagePath,
+            fallbackUrl: '',
+            downloadUrl: '',
+            driveFileId: ''
+        };
+
+        /**
+         * อัปเดตข้อมูลบัญชีรับเงินบนหน้าเว็บจากค่าที่แอดมินตั้งไว้
+         */
+        function applyPaymentConfig(cfg) {
+            if (!cfg || typeof cfg !== 'object') return;
+            if (cfg.bankName) PAYMENT_CONFIG.bankName = String(cfg.bankName).trim();
+            if (cfg.accountName) PAYMENT_CONFIG.accountName = String(cfg.accountName).trim();
+            if (cfg.accountNumber) PAYMENT_CONFIG.accountNumber = String(cfg.accountNumber).trim();
+
+            const bankEl = document.getElementById('payBankName');
+            const nameEl = document.getElementById('payAccountName');
+            const numEl = document.getElementById('payAccountNumber');
+            if (bankEl) bankEl.textContent = PAYMENT_CONFIG.bankName;
+            if (nameEl) nameEl.textContent = PAYMENT_CONFIG.accountName;
+            if (numEl) numEl.textContent = PAYMENT_CONFIG.accountNumber;
+        }
+
+        /**
+         * ฟังก์ชันช่วยสั่งดาวน์โหลดไฟล์จาก Blob หรือ Data URL ลงเครื่อง
+         */
+        function triggerBrowserDownload(blobOrUrl, fileName) {
+            const isBlob = blobOrUrl instanceof Blob;
+            const objectUrl = isBlob ? URL.createObjectURL(blobOrUrl) : blobOrUrl;
+            const link = document.createElement('a');
+            link.href = objectUrl;
+            link.download = fileName;
+            link.rel = 'noopener noreferrer';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (isBlob) {
+                setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+            }
+        }
+
+        function base64ToBlob(base64, mimeType) {
+            const byteChars = atob(base64);
+            const byteNums = new Array(byteChars.length);
+            for (let i = 0; i < byteChars.length; i++) {
+                byteNums[i] = byteChars.charCodeAt(i);
+            }
+            return new Blob([new Uint8Array(byteNums)], { type: mimeType || 'image/jpeg' });
+        }
+
+        /**
+         * กดปุ่มบันทึกภาพ QR Code ลงมือถือ / คอมพิวเตอร์
+         * รองรับทั้งภาพจาก Google Drive (ดึงผ่าน Apps Script เพื่อไม่ติด CORS), Data URL และไฟล์ภาพปกติ
+         */
+        async function downloadQrCodeImage() {
+            const btn = document.getElementById('saveQrCodeBtn');
+            const icon = document.getElementById('saveQrIcon');
+            const spinner = document.getElementById('saveQrSpinner');
+            const textEl = document.getElementById('saveQrBtnText');
+            const qrImg = document.getElementById('qrCodeImg');
+
+            if (btn) btn.disabled = true;
+            if (icon) icon.classList.add('hidden');
+            if (spinner) spinner.classList.remove('hidden');
+            if (textEl) textEl.textContent = 'กำลังเตรียมไฟล์ภาพ...';
+
+            const defaultFileName = 'QR_Payment_WILD_CHILD_199.jpg';
+
+            try {
+                const currentSrc = (qrImg && qrImg.src) || currentQrImageMeta.imageUrl || PAYMENT_CONFIG.qrImagePath;
+
+                // กรณีที่ 1: ภาพเป็น Data URL (เช่น โหมดทดลอง หรืออัปโหลดเก็บไว้ในเครื่อง)
+                if (currentSrc.startsWith('data:image/')) {
+                    triggerBrowserDownload(currentSrc, defaultFileName);
+                    showToast('บันทึกภาพ QR Code เรียบร้อยแล้ว');
+                    return;
+                }
+
+                // กรณีที่ 2: ภาพ QR Code อยู่ใน Google Drive -> ดึง Base64 ผ่าน Apps Script เพื่อให้กดเซฟลงเครื่องได้ทันทีไม่ติด CORS
+                if (isGasConfigured() && currentQrImageMeta.driveFileId) {
+                    const res = await fetch(`${getGasUrl()}?action=getQrImageBase64`, {
+                        method: 'GET',
+                        redirect: 'follow'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.success && data.base64) {
+                            const blob = base64ToBlob(data.base64, data.mimeType || 'image/jpeg');
+                            const fileName = data.fileName || defaultFileName;
+
+                            // บนมือถือที่รองรับ Web Share พร้อมไฟล์ (เช่น iOS/Android) หรือดาวน์โหลดปกติ
+                            triggerBrowserDownload(blob, fileName);
+                            showToast('กำลังบันทึกภาพ QR Code ลงเครื่อง...');
+                            return;
+                        }
+                    }
+                }
+
+                // กรณีที่ 3: ภาพอยู่บนโดเมนเดียวกัน (เช่น images/qr-payment.jpg บน GitHub Pages)
+                try {
+                    const imgRes = await fetch(currentSrc);
+                    if (imgRes.ok) {
+                        const blob = await imgRes.blob();
+                        triggerBrowserDownload(blob, defaultFileName);
+                        showToast('กำลังบันทึกภาพ QR Code ลงเครื่อง...');
+                        return;
+                    }
+                } catch (fetchErr) {
+                    // ข้ามไปใช้ลิงก์ดาวน์โหลดโดยตรงด้านล่าง
+                }
+
+                // กรณีสำรองสุดท้าย: เปิดลิงก์ดาวน์โหลดโดยตรงของ Google Drive หรือเปิดภาพแท็บใหม่
+                const fallbackDownload = currentQrImageMeta.downloadUrl || currentSrc;
+                window.open(fallbackDownload, '_blank', 'noopener,noreferrer');
+                showToast('เปิดหน้าต่างดาวน์โหลดภาพ QR Code แล้ว');
+            } catch (err) {
+                console.error('Download QR error:', err);
+                showToast('ไม่สามารถบันทึกอัตโนมัติได้ กรุณากดค้างที่ภาพ QR Code หรือแคปหน้าจอแทนครับ');
+            } finally {
+                if (btn) btn.disabled = false;
+                if (icon) icon.classList.remove('hidden');
+                if (spinner) spinner.classList.add('hidden');
+                if (textEl) textEl.textContent = 'บันทึกภาพ QR Code';
+            }
+        }
+
+        /**
+         * ดึงภาพหน้าปกหนังสือ ภาพ QR Code และข้อมูลบัญชีรับเงินจากระบบที่แอดมินตั้งค่าไว้มาแสดงอัตโนมัติ
          */
         function applyOrderPromoImages(imagesMap) {
             if (!imagesMap || typeof imagesMap !== 'object') return;
@@ -1532,6 +1677,13 @@
             }
 
             if (imagesMap.qrPayment && imagesMap.qrPayment.imageUrl) {
+                currentQrImageMeta = {
+                    imageUrl: imagesMap.qrPayment.imageUrl,
+                    fallbackUrl: imagesMap.qrPayment.fallbackUrl || '',
+                    downloadUrl: imagesMap.qrPayment.downloadUrl || (imagesMap.qrPayment.driveFileId ? `https://drive.google.com/uc?export=download&id=${imagesMap.qrPayment.driveFileId}` : ''),
+                    driveFileId: imagesMap.qrPayment.driveFileId || ''
+                };
+
                 const qrImg = document.getElementById('qrCodeImg');
                 if (qrImg) {
                     qrImg.onerror = function () {
@@ -1549,30 +1701,39 @@
         }
 
         async function loadOrderPromoImagesFromDrive() {
-            const cacheKey = 'wildchild_promo_images_cache';
+            const imgCacheKey = 'wildchild_promo_images_cache';
+            const payCacheKey = 'wildchild_payment_config_cache';
             try {
-                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-                if (cached) applyOrderPromoImages(cached);
+                const cachedImg = JSON.parse(localStorage.getItem(imgCacheKey) || 'null');
+                if (cachedImg) applyOrderPromoImages(cachedImg);
+                const cachedPay = JSON.parse(localStorage.getItem(payCacheKey) || 'null');
+                if (cachedPay) applyPaymentConfig(cachedPay);
             } catch (e) {}
 
             try {
                 if (!isGasConfigured()) {
                     const demoPromo = JSON.parse(localStorage.getItem('wildchild_demo_promo_images') || 'null');
                     if (demoPromo) applyOrderPromoImages(demoPromo);
+                    const demoPay = JSON.parse(localStorage.getItem('wildchild_demo_payment_config') || 'null');
+                    if (demoPay) applyPaymentConfig(demoPay);
                     return;
                 }
 
                 const res = await fetch(`${getGasUrl()}?action=getPromoImages`, { method: 'GET', redirect: 'follow' });
                 if (!res.ok) return;
                 const data = await res.json();
-                if (data && data.success && data.images) {
-                    applyOrderPromoImages(data.images);
-                    try {
-                        localStorage.setItem(cacheKey, JSON.stringify(data.images));
-                    } catch (e) {}
+                if (data && data.success) {
+                    if (data.images) {
+                        applyOrderPromoImages(data.images);
+                        try { localStorage.setItem(imgCacheKey, JSON.stringify(data.images)); } catch (e) {}
+                    }
+                    if (data.paymentConfig) {
+                        applyPaymentConfig(data.paymentConfig);
+                        try { localStorage.setItem(payCacheKey, JSON.stringify(data.paymentConfig)); } catch (e) {}
+                    }
                 }
             } catch (err) {
-                console.warn('ไม่สามารถโหลดภาพจาก Google Drive:', err);
+                console.warn('ไม่สามารถโหลดข้อมูลภาพ/บัญชีจาก Google Drive:', err);
             }
         }
 
@@ -1580,9 +1741,7 @@
          * ตั้งค่าเริ่มต้นเมื่อโหลดหน้าเว็บ
          */
         window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('payBankName').textContent = PAYMENT_CONFIG.bankName;
-            document.getElementById('payAccountName').textContent = PAYMENT_CONFIG.accountName;
-            document.getElementById('payAccountNumber').textContent = PAYMENT_CONFIG.accountNumber;
+            applyPaymentConfig(PAYMENT_CONFIG);
             document.getElementById('qrCodeImg').src = PAYMENT_CONFIG.qrImagePath;
             if (!isGasConfigured()) {
                 document.getElementById('demoModeBanner').classList.remove('hidden');
