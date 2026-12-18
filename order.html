@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>สั่งซื้ออีบุ๊ค (199 บาท) | คู่มือผู้ปกครอง ฉบับนักสังคมสงเคราะห์ - WILD CHILD</title>
     <meta name="description" content="สั่งซื้ออีบุ๊ค คู่มือผู้ปกครอง ฉบับนักสังคมสงเคราะห์ ราคา 199 บาท แถมฟรีเอกสาร Social Work CHILD Sessions 1 สแกนจ่ายและแนบสลิปได้ทันที">
+
+    <!-- ไอคอนแท็บเบราว์เซอร์ (Favicon) อัปเดตอัตโนมัติตามโลโก้ที่แอดมินตั้งค่าไว้ -->
     <link id="dynamicFavicon" rel="icon" href="">
     <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 
-    <!-- โหลดฟอนต์ Prompt และ Inter ให้เข้ากับหน้า index.html -->
+    <!-- โหลดฟอนต์ Prompt และ Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +18,7 @@
     <!-- โหลด Tailwind CSS ผ่าน CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- ตั้งค่าสีและธีมให้สอดคล้องกับ index.html -->
+    <!-- ตั้งค่าชุดสีและแอนิเมชันให้เข้าชุดกับ index.html -->
     <script>
         tailwind.config = {
             theme: {
@@ -37,6 +39,7 @@
                         ocean: {
                             50: '#EFF9FA',
                             100: '#D6F0F2',
+                            200: '#AEDFE4',
                             500: '#168A96',
                             600: '#0F6F7A',
                             700: '#0D5A64',
@@ -58,13 +61,13 @@
                             '100%': { opacity: '1', transform: 'translateY(0)' },
                         },
                         popIn: {
-                            '0%': { opacity: '0', transform: 'scale(0.92)' },
+                            '0%': { opacity: '0', transform: 'scale(0.94)' },
                             '100%': { opacity: '1', transform: 'scale(1)' },
                         }
                     },
                     animation: {
-                        'fade-slide': 'fadeSlideUp 0.35s ease-out forwards',
-                        'pop-in': 'popIn 0.35s ease-out forwards',
+                        'fade-slide': 'fadeSlideUp 0.32s ease-out forwards',
+                        'pop-in': 'popIn 0.32s ease-out forwards',
                     }
                 }
             }
@@ -77,14 +80,14 @@
     <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-orange-100/80 shadow-[0_2px_14px_rgba(15,111,122,0.06)]">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- ปุ่มกลับหน้าประชาสัมพันธ์ -->
-            <a href="index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ocean-800 hover:text-coral-600 transition-colors py-2 shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+            <a href="index.html" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ocean-800 hover:text-coral-600 hover:bg-orange-50/70 transition-colors shrink-0">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 19l-7-7 7-7"></path>
                 </svg>
                 <span>หน้าแรก</span>
             </a>
 
-            <!-- ชื่อหน้าพร้อมโลโก้ตรงกลาง -->
+            <!-- โลโก้และชื่อหน้าตรงกลาง -->
             <div class="flex items-center justify-center gap-2 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-ocean-600 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
                     <img id="orderHeaderLogoImg" src="" alt="โลโก้ WILD CHILD" class="hidden w-full h-full object-cover bg-white">
@@ -93,13 +96,13 @@
                     </svg>
                 </div>
                 <div class="text-left leading-tight min-w-0">
-                    <p class="text-xs sm:text-base font-extrabold text-ocean-900 truncate">สั่งซื้ออีบุ๊ค WILD CHILD</p>
-                    <p class="text-[10px] sm:text-[11px] font-semibold text-coral-500 truncate">ราคา 199 บาท • แถมฟรี Sessions 1</p>
+                    <p class="text-xs sm:text-sm font-extrabold text-ocean-900 truncate">สั่งซื้ออีบุ๊ค WILD CHILD</p>
+                    <p class="text-[11px] font-semibold text-coral-500 truncate">199.- • แถมฟรี Sessions 1</p>
                 </div>
             </div>
 
             <!-- ลิงก์เช็คสถานะ -->
-            <a href="index.html#tracking" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 text-xs font-bold text-ocean-800 bg-ocean-50 hover:bg-ocean-100 border border-ocean-200/70 rounded-xl transition-colors shrink-0">
+            <a href="index.html#tracking" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-bold text-ocean-800 bg-ocean-50 hover:bg-ocean-100 border border-ocean-200/70 rounded-xl transition-colors shrink-0">
                 <svg class="w-3.5 h-3.5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
@@ -139,7 +142,7 @@
             </div>
         </section>
 
-        <!-- ==================== แถบแสดงขั้นตอนการสั่งซื้อ (4 Steps Progress Bar) ==================== -->
+        <!-- ==================== แถบแสดงขั้นตอนการสั่งซื้อ (4 Steps) ==================== -->
         <nav aria-label="ขั้นตอนการสั่งซื้อ" class="mb-6">
             <div class="relative px-2">
                 <div class="absolute top-4 left-8 right-8 h-1.5 bg-orange-100 rounded-full overflow-hidden">
@@ -167,12 +170,12 @@
             </div>
         </nav>
 
-        <!-- กล่องแจ้งเตือนเมื่อยังไม่เชื่อมต่อ Google Apps Script จริง -->
+        <!-- แถบแจ้งเตือนโหมดทดลอง (แสดงเฉพาะเมื่อยังไม่เชื่อม URL จริง) -->
         <div id="demoModeBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-sunny-50 border border-sunny-300 text-xs sm:text-sm text-amber-900 font-semibold text-center">
             ⚠️ ขณะนี้หน้าเว็บทำงานในโหมดทดลอง (ยังไม่เชื่อมลิงก์ Google Apps Script) ข้อมูลจะยังไม่ถูกบันทึกลง Google Sheet
         </div>
 
-        <!-- กล่องแจ้งเตือนข้อผิดพลาดแบบรวม -->
+        <!-- กล่องแจ้งเตือนข้อผิดพลาดแบบรวม (ใช้แทน alert) -->
         <div id="globalAlert" class="hidden mb-5 p-4 rounded-2xl border text-sm font-semibold animate-fade-slide"></div>
 
         <!-- ==================== STEP 1: กรอกข้อมูลผู้สั่งซื้อ ==================== -->
@@ -190,7 +193,7 @@
             </div>
 
             <form id="customerInfoForm" novalidate class="space-y-4">
-                <!-- คำนำหน้า: นาง, นางสาว, นาย, เด็กหญิง, เด็กชาย -->
+                <!-- คำนำหน้าชื่อ: นาง, นางสาว, เด็กหญิง, เด็กชาย, นาย -->
                 <div>
                     <label class="block text-sm font-bold text-ocean-900 mb-2">
                         คำนำหน้าชื่อ <span class="text-coral-500">*</span>
@@ -281,7 +284,7 @@
                     <p id="errEmail" class="hidden mt-1 text-xs font-semibold text-red-600"></p>
                 </div>
 
-                <!-- เบอร์โทรศัพท์ (บังคับเก็บเลข 0 ตัวแรก) -->
+                <!-- เบอร์โทรศัพท์ (บังคับบันทึกเลข 0 ตัวแรก) -->
                 <div>
                     <label for="phone" class="block text-sm font-bold text-ocean-900 mb-1.5">
                         เบอร์โทรศัพท์ <span class="text-coral-500">*</span>
@@ -390,7 +393,7 @@
                 </label>
             </div>
 
-            <!-- ตัวนับความคืบหน้า + ปุ่มติ๊กยอมรับทั้งหมด -->
+            <!-- ตัวนับความคืบหน้าการกดยอมรับ + ปุ่มยอมรับทั้งหมด -->
             <div class="mt-4 flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-sunny-50 border border-sunny-200">
                 <span id="termsProgressText" class="text-xs sm:text-sm font-bold text-amber-900">
                     กดยอมรับแล้ว 0 / 4 ข้อ
@@ -400,7 +403,7 @@
                 </button>
             </div>
 
-            <!-- ปุ่มย้อนกลับ และ ปุ่มถัดไป -->
+            <!-- ปุ่มย้อนกลับ และ ปุ่มถัดไป (ล็อกไว้จนกว่าจะกดยอมรับครบ 4 ข้อ) -->
             <div class="mt-6 flex flex-col-reverse sm:flex-row gap-3">
                 <button
                     type="button"
@@ -461,7 +464,7 @@
                             >
                         </div>
 
-                        <!-- ปุ่มกดบันทึกภาพ QR Code ลงมือถือ/คอมพิวเตอร์ -->
+                        <!-- ปุ่มกดบันทึกภาพ QR Code ลงเครื่อง -->
                         <div class="mt-3.5">
                             <button
                                 type="button"
@@ -484,7 +487,7 @@
                             <span class="text-sm font-bold text-coral-600">บาท</span>
                         </div>
 
-                        <!-- รายละเอียดบัญชีพร้อมปุ่มคัดลอก -->
+                        <!-- รายละเอียดบัญชีพร้อมปุ่มคัดลอก (ซิงก์จากหน้าแอดมินอัตโนมัติ) -->
                         <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs sm:text-sm space-y-1.5">
                             <div class="flex justify-between gap-2">
                                 <span class="text-slate-500">ธนาคาร / ช่องทาง:</span>
@@ -494,7 +497,7 @@
                                 <span class="text-slate-500">ชื่อบัญชี:</span>
                                 <span id="payAccountName" class="font-bold text-ocean-900 text-right">เพจ WILD CHILD</span>
                             </div>
-                            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/80">
+                            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80">
                                 <div>
                                     <span class="text-slate-500 block text-[11px]">เลขบัญชี / พร้อมเพย์</span>
                                     <span id="payAccountNumber" class="font-extrabold text-base text-ocean-800 tracking-wide">046-3-28420-2</span>
@@ -543,7 +546,7 @@
                     <p class="text-xs text-slate-500 mt-1">รองรับไฟล์ภาพ JPG, PNG, HEIC / ระบบจะย่อขนาดให้อัตโนมัติ</p>
                 </label>
 
-                <!-- กล่องแสดงภาพตัวอย่างสลิป -->
+                <!-- กล่องแสดงตัวอย่างสลิป -->
                 <div id="slipPreviewBox" class="hidden rounded-3xl border-2 border-emerald-200 bg-emerald-50/40 p-4 text-center">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-3">
                         <span>✓</span> เลือกรูปสลิปเรียบร้อยแล้ว
@@ -635,7 +638,7 @@
                 </div>
             </div>
 
-            <!-- การ์ดระบบติดตามสถานะการจัดส่ง -->
+            <!-- การ์ดระบบติดตามสถานะพัสดุ / การจัดส่ง -->
             <div class="bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-ocean-200/80 shadow-xl shadow-ocean-900/5">
                 <div class="text-center mb-5">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-50 text-ocean-800 text-xs font-bold border border-ocean-200">
@@ -717,14 +720,12 @@
     </footer>
 
     <!-- ==================== Toast แจ้งเตือนเล็กๆ (แทน alert) ==================== -->
-    <div id="toastMessage" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-ocean-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-white/15"></div>
+    <div id="toastMessage" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-ocean-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-white/15 max-w-[90vw] text-center"></div>
 
     <!-- ==================== JavaScript ควบคุมการทำงานของหน้าสั่งซื้อทั้งหมด ==================== -->
     <script>
         /**
-         * ======================================================================
-         * 1. ตั้งค่าการเชื่อมต่อ Google Apps Script Web App URL และบัญชีรับเงิน
-         * ======================================================================
+         * 1. ตั้งค่าการเชื่อมต่อ Google Apps Script Web App URL และข้อมูลบัญชีเริ่มต้น
          */
         const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby46j9OEbGGVtBu80zipZQz0xiC6292jVR65MDnM003u0wZ94xyd838xv4v6kvaqi5JGg/exec';
 
@@ -732,8 +733,8 @@
             bankName: 'ธนาคารกสิกรไทย',
             accountName: 'เพจ WILD CHILD',
             accountNumber: '046-3-28420-2',
+            amount: 199,
             qrImagePath: 'images/qr-payment.jpg',
-            price: 199,
             productName: 'คู่มือ “ผู้ปกครอง” ฉบับนักสังคมสงเคราะห์ (PDF) + แถมฟรี Social Work CHILD Sessions 1'
         };
 
@@ -759,7 +760,7 @@
         }
 
         /**
-         * สถานะข้อมูลการสั่งซื้อของลูกค้าในรอบนี้
+         * 2. สถานะข้อมูลการสั่งซื้อ (Order State)
          */
         const orderState = {
             currentStep: 1,
@@ -769,19 +770,17 @@
             fullName: '',
             email: '',
             phone: '',
-            acceptedTerms: false,
+            acceptedAllTerms: false,
             slipBase64: '',
             slipMimeType: 'image/jpeg',
-            slipDataUrl: '',
             slipFileName: '',
+            slipPreviewDataUrl: '',
             createdOrderId: '',
             createdOrderDate: ''
         };
 
         /**
-         * ======================================================================
-         * 2. ฟังก์ชันช่วยเหลือพื้นฐาน (Toast, Alert, Copy, Escape)
-         * ======================================================================
+         * 3. ฟังก์ชันช่วยเหลือพื้นฐาน (Toast, Copy, Alert, Escape)
          */
         let toastTimer = null;
         function showToast(msg) {
@@ -792,25 +791,7 @@
             toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
         }
 
-        function showGlobalAlert(message, type = 'error') {
-            const box = document.getElementById('globalAlert');
-            box.className = 'mb-5 p-4 rounded-2xl border text-sm font-semibold animate-fade-slide';
-            if (type === 'error') {
-                box.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
-            } else if (type === 'warning') {
-                box.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-200');
-            } else {
-                box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
-            }
-            box.textContent = message;
-            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function hideGlobalAlert() {
-            document.getElementById('globalAlert').classList.add('hidden');
-        }
-
-        function copyToClipboardSafe(text, successMsg) {
+        function copyTextSafe(text, successMsg = 'คัดลอกเรียบร้อยแล้ว') {
             try {
                 const ta = document.createElement('textarea');
                 ta.value = text;
@@ -820,10 +801,28 @@
                 ta.select();
                 document.execCommand('copy');
                 document.body.removeChild(ta);
-                showToast(successMsg || 'คัดลอกเรียบร้อยแล้ว');
+                showToast(successMsg);
             } catch (err) {
-                showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
+                showToast('ไม่สามารถคัดลอกได้อัตโนมัติ');
             }
+        }
+
+        function showGlobalAlert(msg, type = 'error') {
+            const box = document.getElementById('globalAlert');
+            box.className = 'mb-5 p-4 rounded-2xl border text-sm font-semibold animate-fade-slide';
+            if (type === 'error') {
+                box.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+            } else if (type === 'warning') {
+                box.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+            } else {
+                box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+            }
+            box.textContent = msg;
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideGlobalAlert() {
+            document.getElementById('globalAlert').classList.add('hidden');
         }
 
         function escapeHtml(str) {
@@ -845,9 +844,7 @@
         }
 
         /**
-         * ======================================================================
-         * 3. ควบคุมการเปลี่ยนขั้นตอน (Step 1 -> 2 -> 3 -> 4)
-         * ======================================================================
+         * 4. จัดการการสลับขั้นตอน (Steps 1 -> 2 -> 3 -> 4)
          */
         function goToStep(stepNumber) {
             hideGlobalAlert();
@@ -877,28 +874,26 @@
                 }
             });
 
-            const progressMap = { 1: '0%', 2: '34%', 3: '68%', 4: '100%' };
+            const widths = { 1: '0%', 2: '34%', 3: '68%', 4: '100%' };
             const line = document.getElementById('stepperProgressLine');
-            if (line) line.style.width = progressMap[stepNumber] || '0%';
+            if (line) line.style.width = widths[stepNumber] || '0%';
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         /**
-         * ======================================================================
-         * 4. STEP 1: ตรวจสอบข้อมูลผู้สั่งซื้อ (รักษาเลข 0 ตัวแรกของเบอร์โทร)
-         * ======================================================================
+         * 5. STEP 1: ตรวจสอบข้อมูลผู้สั่งซื้อ (เก็บเลข 0 ตัวแรกของเบอร์โทร)
          */
         const phoneInput = document.getElementById('phone');
         phoneInput.addEventListener('input', function () {
             this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
         });
 
-        function setFieldError(errId, message) {
-            const el = document.getElementById(errId);
+        function setFieldError(id, msg) {
+            const el = document.getElementById(id);
             if (!el) return;
-            if (message) {
-                el.textContent = message;
+            if (msg) {
+                el.textContent = msg;
                 el.classList.remove('hidden');
             } else {
                 el.textContent = '';
@@ -911,52 +906,52 @@
             hideGlobalAlert();
 
             const prefixRadio = document.querySelector('input[name="prefix"]:checked');
-            const prefix = prefixRadio ? prefixRadio.value.trim() : '';
+            const prefix = prefixRadio ? prefixRadio.value : '';
             const firstName = document.getElementById('firstName').value.trim();
             const lastName = document.getElementById('lastName').value.trim();
             const email = document.getElementById('email').value.trim();
-            const phone = document.getElementById('phone').value.replace(/[^0-9]/g, '');
+            const phone = phoneInput.value.replace(/[^0-9]/g, '');
 
-            let isValid = true;
+            let valid = true;
 
             if (!prefix) {
                 setFieldError('errPrefix', 'กรุณาเลือกคำนำหน้าชื่อ');
-                isValid = false;
+                valid = false;
             } else {
                 setFieldError('errPrefix', '');
             }
 
             if (!firstName) {
                 setFieldError('errFirstName', 'กรุณากรอกชื่อจริง');
-                isValid = false;
+                valid = false;
             } else {
                 setFieldError('errFirstName', '');
             }
 
             if (!lastName) {
                 setFieldError('errLastName', 'กรุณากรอกนามสกุล');
-                isValid = false;
+                valid = false;
             } else {
                 setFieldError('errLastName', '');
             }
 
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!email || !emailPattern.test(email)) {
                 setFieldError('errEmail', 'กรุณากรอกอีเมลให้ถูกต้อง (เช่น name@gmail.com)');
-                isValid = false;
+                valid = false;
             } else {
                 setFieldError('errEmail', '');
             }
 
             if (!phone || !phone.startsWith('0') || phone.length < 9 || phone.length > 10) {
-                setFieldError('errPhone', 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก และต้องขึ้นต้นด้วยเลข 0');
-                isValid = false;
+                setFieldError('errPhone', 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก และต้องขึ้นต้นด้วยเลข 0 เช่น 0812345678');
+                valid = false;
             } else {
                 setFieldError('errPhone', '');
             }
 
-            if (!isValid) {
-                showGlobalAlert('กรุณากรอกข้อมูลในช่องที่มีเครื่องหมาย * ให้ครบถ้วนและถูกต้อง', 'error');
+            if (!valid) {
+                showGlobalAlert('กรุณาตรวจสอบข้อมูลที่ทำเครื่องหมายสีแดงให้ครบถ้วนก่อนกดถัดไป', 'error');
                 return;
             }
 
@@ -965,9 +960,8 @@
             orderState.lastName = lastName;
             orderState.fullName = `${prefix}${firstName} ${lastName}`;
             orderState.email = email;
-            orderState.phone = phone; // เก็บเป็น string เพื่อรักษาเลข 0 ตัวแรกเสมอ
+            orderState.phone = phone; // เก็บเป็น String คงเลข 0 ตัวแรกเสมอ
 
-            // แสดงข้อมูลให้ลูกค้าตรวจสอบซ้ำในขั้นตอนที่ 2
             document.getElementById('reviewFullName').textContent = orderState.fullName;
             document.getElementById('reviewEmail').textContent = orderState.email;
             document.getElementById('reviewPhone').textContent = orderState.phone;
@@ -976,44 +970,43 @@
         });
 
         /**
-         * ======================================================================
-         * 5. STEP 2: บังคับกดยอมรับเงื่อนไขทั้ง 4 ข้อก่อนไปหน้า QR ชำระเงิน
-         * ======================================================================
+         * 6. STEP 2: ตรวจสอบการกดยอมรับเงื่อนไขครบทั้ง 4 ข้อ
          */
         const termCheckboxes = Array.from(document.querySelectorAll('.term-checkbox'));
+        const termCards = Array.from(document.querySelectorAll('.term-card'));
+        const step2NextBtn = document.getElementById('step2NextBtn');
+        const step2NextText = document.getElementById('step2NextText');
+        const termsProgressText = document.getElementById('termsProgressText');
 
         function updateTermsState() {
             let checkedCount = 0;
-            termCheckboxes.forEach(cb => {
-                const card = cb.closest('.term-card');
+            termCheckboxes.forEach((cb, idx) => {
+                const card = termCards[idx];
                 if (cb.checked) {
                     checkedCount++;
                     if (card) {
                         card.classList.remove('border-slate-200', 'bg-cream/60');
-                        card.classList.add('border-emerald-400', 'bg-emerald-50/60');
+                        card.classList.add('border-emerald-400', 'bg-emerald-50/50');
                     }
                 } else {
                     if (card) {
                         card.classList.add('border-slate-200', 'bg-cream/60');
-                        card.classList.remove('border-emerald-400', 'bg-emerald-50/60');
+                        card.classList.remove('border-emerald-400', 'bg-emerald-50/50');
                     }
                 }
             });
 
-            const total = termCheckboxes.length;
-            const allAccepted = checkedCount === total;
-            orderState.acceptedTerms = allAccepted;
+            const allAccepted = checkedCount === termCheckboxes.length;
+            orderState.acceptedAllTerms = allAccepted;
 
-            document.getElementById('termsProgressText').textContent = allAccepted
-                ? `✓ ยอมรับครบทั้ง ${total} ข้อแล้ว พร้อมชำระเงิน`
-                : `กดยอมรับแล้ว ${checkedCount} / ${total} ข้อ`;
+            termsProgressText.textContent = allAccepted
+                ? `✓ ยอมรับเงื่อนไขครบทั้ง ${termCheckboxes.length} ข้อแล้ว`
+                : `กดยอมรับแล้ว ${checkedCount} / ${termCheckboxes.length} ข้อ`;
 
-            const nextBtn = document.getElementById('step2NextBtn');
-            const nextText = document.getElementById('step2NextText');
-            nextBtn.disabled = !allAccepted;
-            nextText.textContent = allAccepted
-                ? 'ถัดไป (แสดง QR Code จ่ายเงิน 199 บาท)'
-                : `กรุณากดยอมรับให้ครบ ${total} ข้อก่อน`;
+            step2NextBtn.disabled = !allAccepted;
+            step2NextText.textContent = allAccepted
+                ? 'ถัดไป (แสดง QR Code ชำระเงิน 199.-)'
+                : `กรุณากดยอมรับให้ครบ ${termCheckboxes.length} ข้อก่อน`;
         }
 
         termCheckboxes.forEach(cb => cb.addEventListener('change', updateTermsState));
@@ -1025,17 +1018,15 @@
         });
 
         function handleStep2Next() {
-            if (!orderState.acceptedTerms) {
-                showGlobalAlert('กรุณากดยอมรับข้อตกลงและเงื่อนไขให้ครบทั้ง 4 ข้อก่อนดำเนินการต่อ', 'error');
+            if (!orderState.acceptedAllTerms) {
+                showGlobalAlert('กรุณากดยอมรับเงื่อนไขทั้ง 4 ข้อให้ครบก่อนดำเนินการต่อ', 'warning');
                 return;
             }
             goToStep(3);
         }
 
         /**
-         * ======================================================================
-         * 6. STEP 3: แสดงข้อมูลบัญชี + ปุ่มบันทึกภาพ QR Code + แนบสลิป
-         * ======================================================================
+         * 7. STEP 3: แสดงบัญชี/QR Code, ปุ่มบันทึกภาพ QR และแนบสลิป
          */
         function applyPaymentConfig(cfg) {
             if (!cfg || typeof cfg !== 'object') return;
@@ -1053,22 +1044,32 @@
 
         function copyAccountNumber() {
             const cleanDigits = String(PAYMENT_CONFIG.accountNumber || '').replace(/[^0-9]/g, '');
-            copyToClipboardSafe(cleanDigits || PAYMENT_CONFIG.accountNumber, `คัดลอกเลขบัญชี ${PAYMENT_CONFIG.accountNumber} แล้ว`);
+            const toCopy = cleanDigits || PAYMENT_CONFIG.accountNumber;
+            copyTextSafe(toCopy, `คัดลอกเลขบัญชี ${PAYMENT_CONFIG.accountNumber} แล้ว`);
         }
 
-        function triggerBlobOrDataUrlDownload(hrefUrl, fileName) {
+        function triggerBlobDownload(blob, fileName) {
+            const blobUrl = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = hrefUrl;
-            a.download = fileName || 'QR_Payment_WILD_CHILD_199.jpg';
-            a.rel = 'noopener';
+            a.href = blobUrl;
+            a.download = fileName;
+            a.style.display = 'none';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
         }
 
-        /**
-         * ดาวน์โหลดภาพ QR Code ลงเครื่อง (รองรับทั้งไฟล์ใน Google Drive และไฟล์บน GitHub)
-         */
+        function base64ToBlob(base64, mimeType) {
+            const clean = String(base64 || '').replace(/^data:[^;]+;base64,/i, '');
+            const byteChars = atob(clean);
+            const byteNumbers = new Array(byteChars.length);
+            for (let i = 0; i < byteChars.length; i++) {
+                byteNumbers[i] = byteChars.charCodeAt(i);
+            }
+            return new Blob([new Uint8Array(byteNumbers)], { type: mimeType || 'image/jpeg' });
+        }
+
         async function downloadQrCodeImage() {
             const btn = document.getElementById('saveQrCodeBtn');
             const icon = document.getElementById('saveQrIcon');
@@ -1078,50 +1079,56 @@
             btn.disabled = true;
             icon.classList.add('hidden');
             spinner.classList.remove('hidden');
-            text.textContent = 'กำลังเตรียมไฟล์ภาพ QR...';
+            text.textContent = 'กำลังเตรียมภาพ QR...';
 
             try {
-                // กรณี 1: ภาพ QR เก็บอยู่ใน Google Drive -> ขอ Base64 จาก Apps Script เพื่อดาวน์โหลดลงเครื่องได้โดยไม่ติด CORS
+                // กรณีที่ 1: ภาพ QR เก็บอยู่ใน Google Drive และเชื่อม GAS แล้ว -> ขอ Base64 โดยตรงเพื่อเลี่ยงปัญหา CORS
                 if (isGasConfigured() && currentQrImageMeta.driveFileId) {
                     const res = await fetch(`${getGasUrl()}?action=getQrImageBase64`, { method: 'GET', redirect: 'follow' });
                     if (res.ok) {
                         const data = await res.json();
                         if (data && data.success && data.base64) {
-                            const dataUrl = `data:${data.mimeType || 'image/jpeg'};base64,${data.base64}`;
-                            triggerBlobOrDataUrlDownload(dataUrl, data.fileName || 'QR_Payment_WILD_CHILD_199.jpg');
-                            showToast('บันทึกภาพ QR Code เรียบร้อยแล้ว!');
+                            const blob = base64ToBlob(data.base64, data.mimeType || 'image/jpeg');
+                            triggerBlobDownload(blob, data.fileName || 'QR_Payment_WILD_CHILD_199.jpg');
+                            showToast('บันทึกภาพ QR Code ลงเครื่องเรียบร้อยแล้ว');
                             return;
                         }
                     }
-                    // หากดึง Base64 ไม่ได้ ให้เปิดลิงก์ดาวน์โหลดตรงจาก Google Drive
-                    if (currentQrImageMeta.downloadUrl) {
-                        window.open(currentQrImageMeta.downloadUrl, '_blank', 'noopener');
-                        showToast('กำลังเปิดหน้าดาวน์โหลดภาพ QR Code...');
-                        return;
-                    }
                 }
 
-                // กรณี 2: ภาพ QR เป็น Data URL (Demo) หรือไฟล์ภาพบน GitHub เดียวกัน
-                const qrImg = document.getElementById('qrCodeImg');
-                const currentSrc = qrImg ? qrImg.src : PAYMENT_CONFIG.qrImagePath;
-                if (currentSrc.startsWith('data:')) {
-                    triggerBlobOrDataUrlDownload(currentSrc, 'QR_Payment_WILD_CHILD_199.jpg');
-                    showToast('บันทึกภาพ QR Code เรียบร้อยแล้ว!');
+                // กรณีที่ 2: ภาพใน <img> เป็น Data URL (เช่น โหมด Demo)
+                const qrImgEl = document.getElementById('qrCodeImg');
+                const currentSrc = qrImgEl ? qrImgEl.src : '';
+                if (currentSrc.startsWith('data:image/')) {
+                    const mimeMatch = currentSrc.match(/^data:([^;]+);base64,/i);
+                    const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+                    const ext = mime.includes('png') ? 'png' : 'jpg';
+                    const blob = base64ToBlob(currentSrc, mime);
+                    triggerBlobDownload(blob, `QR_Payment_WILD_CHILD_199.${ext}`);
+                    showToast('บันทึกภาพ QR Code ลงเครื่องเรียบร้อยแล้ว');
                     return;
                 }
 
-                const imgRes = await fetch(currentSrc);
-                if (!imgRes.ok) throw new Error('โหลดไฟล์ไม่สำเร็จ');
-                const blob = await imgRes.blob();
-                const blobUrl = URL.createObjectURL(blob);
-                triggerBlobOrDataUrlDownload(blobUrl, 'QR_Payment_WILD_CHILD_199.jpg');
-                setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
-                showToast('บันทึกภาพ QR Code เรียบร้อยแล้ว!');
+                // กรณีที่ 3: ลอง fetch ไฟล์ภายในโดเมนเดียวกัน (เช่น images/qr-payment.jpg)
+                try {
+                    const resp = await fetch(currentSrc);
+                    if (resp.ok) {
+                        const blob = await resp.blob();
+                        triggerBlobDownload(blob, 'QR_Payment_WILD_CHILD_199.jpg');
+                        showToast('บันทึกภาพ QR Code ลงเครื่องเรียบร้อยแล้ว');
+                        return;
+                    }
+                } catch (e) {}
+
+                // กรณีสำรอง: เปิดลิงก์ดาวน์โหลด Google Drive ในแท็บใหม่
+                const fallbackOpenUrl = currentQrImageMeta.downloadUrl || currentSrc;
+                if (fallbackOpenUrl) {
+                    window.open(fallbackOpenUrl, '_blank', 'noopener');
+                    showToast('เปิดหน้าดาวน์โหลดภาพ QR Code แล้ว');
+                }
             } catch (err) {
-                console.warn('Download QR fallback:', err);
-                const fallbackUrl = currentQrImageMeta.downloadUrl || document.getElementById('qrCodeImg').src;
-                window.open(fallbackUrl, '_blank', 'noopener');
-                showToast('เปิดภาพ QR ในแท็บใหม่แล้ว (แตะค้างที่ภาพเพื่อบันทึก)');
+                console.error('Download QR error:', err);
+                showToast('หากไม่เริ่มดาวน์โหลดอัตโนมัติ สามารถแตะค้างที่ภาพ QR หรือแคปหน้าจอได้เลยครับ');
             } finally {
                 btn.disabled = false;
                 icon.classList.remove('hidden');
@@ -1130,10 +1137,8 @@
             }
         }
 
-        /**
-         * บีบอัดและย่อขนาดภาพสลิปก่อนอัปโหลด เพื่อให้อัปโหลดจากมือถือได้ไวและไม่ติดขนาดไฟล์
-         */
-        function compressSlipImage(file, maxDimension = 1280, quality = 0.82) {
+        // บีบอัดภาพสลิปก่อนอัปโหลดเพื่อให้เร็วและไม่ติดขนาดไฟล์
+        function compressSlipImage(file, maxDimension = 1350, quality = 0.84) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์ภาพสลิปได้'));
@@ -1144,8 +1149,7 @@
                         resolve({
                             dataUrl: raw,
                             base64: raw.split(',')[1] || '',
-                            mimeType: file.type || 'image/jpeg',
-                            sizeKB: Math.round(file.size / 1024)
+                            mimeType: file.type || 'image/jpeg'
                         });
                     };
                     img.onload = () => {
@@ -1168,9 +1172,11 @@
                         ctx.drawImage(img, 0, 0, width, height);
 
                         const dataUrl = canvas.toDataURL('image/jpeg', quality);
-                        const base64 = dataUrl.split(',')[1] || '';
-                        const sizeKB = Math.max(1, Math.round((base64.length * 3) / 4 / 1024));
-                        resolve({ dataUrl, base64, mimeType: 'image/jpeg', sizeKB });
+                        resolve({
+                            dataUrl,
+                            base64: dataUrl.split(',')[1] || '',
+                            mimeType: 'image/jpeg'
+                        });
                     };
                     img.src = event.target.result;
                 };
@@ -1178,19 +1184,20 @@
             });
         }
 
-        document.getElementById('slipFileInput').addEventListener('change', async function () {
+        const slipFileInput = document.getElementById('slipFileInput');
+        slipFileInput.addEventListener('change', async function () {
             setFieldError('errSlip', '');
             const file = this.files && this.files[0];
             if (!file) return;
 
             if (!file.type.startsWith('image/')) {
-                setFieldError('errSlip', 'กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG)');
+                setFieldError('errSlip', 'กรุณาเลือกไฟล์รูปภาพสลิปเท่านั้น (JPG, PNG)');
                 this.value = '';
                 return;
             }
 
             if (file.size > 15 * 1024 * 1024) {
-                setFieldError('errSlip', 'ขนาดไฟล์ภาพใหญ่เกิน 15MB กรุณาเลือกภาพที่เล็กลง');
+                setFieldError('errSlip', 'ขนาดภาพใหญ่เกิน 15MB กรุณาเลือกภาพที่เล็กลง');
                 this.value = '';
                 return;
             }
@@ -1199,38 +1206,45 @@
                 const compressed = await compressSlipImage(file);
                 orderState.slipBase64 = compressed.base64;
                 orderState.slipMimeType = compressed.mimeType;
-                orderState.slipDataUrl = compressed.dataUrl;
                 orderState.slipFileName = file.name;
+                orderState.slipPreviewDataUrl = compressed.dataUrl;
 
                 document.getElementById('slipPreviewImg').src = compressed.dataUrl;
-                document.getElementById('slipFileMeta').textContent = `${file.name} (ย่อขนาดพร้อมส่ง: ~${compressed.sizeKB} KB)`;
+                const kb = Math.round((compressed.base64.length * 3) / 4 / 1024);
+                document.getElementById('slipFileMeta').textContent = `${file.name} (พร้อมส่ง ~${kb} KB)`;
                 document.getElementById('slipDropzone').classList.add('hidden');
                 document.getElementById('slipPreviewBox').classList.remove('hidden');
             } catch (err) {
-                setFieldError('errSlip', err.message || 'ไม่สามารถอ่านรูปสลิปได้ กรุณาลองใหม่');
+                setFieldError('errSlip', `ไม่สามารถโหลดภาพสลิปได้: ${err.message}`);
             }
         });
 
         function clearSlipSelection() {
+            slipFileInput.value = '';
             orderState.slipBase64 = '';
-            orderState.slipDataUrl = '';
             orderState.slipFileName = '';
-            document.getElementById('slipFileInput').value = '';
+            orderState.slipPreviewDataUrl = '';
+            document.getElementById('slipPreviewImg').src = '';
             document.getElementById('slipPreviewBox').classList.add('hidden');
             document.getElementById('slipDropzone').classList.remove('hidden');
             setFieldError('errSlip', '');
         }
 
-        /**
-         * บันทึกคำสั่งซื้อและสลิปไปยัง Google Apps Script (บันทึกลง Google Sheet + Drive)
-         */
+        function saveDemoOrderLocally(orderRecord) {
+            try {
+                const existing = JSON.parse(localStorage.getItem('wildchild_demo_orders') || '[]');
+                existing.unshift(orderRecord);
+                localStorage.setItem('wildchild_demo_orders', JSON.stringify(existing.slice(0, 30)));
+            } catch (e) {}
+        }
+
         async function submitOrderWithSlip() {
             hideGlobalAlert();
             setFieldError('errSlip', '');
 
             if (!orderState.slipBase64) {
                 setFieldError('errSlip', 'กรุณาแนบภาพสลิปการโอนเงิน 199 บาทก่อนกดยืนยัน');
-                showGlobalAlert('กรุณาแนบภาพสลิปการโอนเงินก่อนกดยืนยันการสั่งซื้อ', 'error');
+                showGlobalAlert('กรุณาเลือกรูปสลิปการโอนเงินก่อนกดยืนยันการสั่งซื้อ', 'warning');
                 return;
             }
 
@@ -1245,17 +1259,30 @@
             text.textContent = 'กำลังบันทึกคำสั่งซื้อและอัปโหลดสลิป...';
 
             try {
+                const payload = {
+                    action: 'createOrder',
+                    prefix: orderState.prefix,
+                    firstName: orderState.firstName,
+                    lastName: orderState.lastName,
+                    fullName: orderState.fullName,
+                    email: orderState.email,
+                    phone: orderState.phone,
+                    amount: PAYMENT_CONFIG.amount,
+                    productName: PAYMENT_CONFIG.productName,
+                    acceptedTerms: true,
+                    slipBase64: orderState.slipBase64,
+                    slipMimeType: orderState.slipMimeType
+                };
+
                 if (!isGasConfigured()) {
                     await new Promise(r => setTimeout(r, 700));
-                    const demoOrderId = 'WC-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + String(Math.floor(100 + Math.random() * 900));
+                    const demoId = 'WC-DEMO-' + String(Date.now()).slice(-6);
                     const nowText = formatThaiDateTime();
-
-                    orderState.createdOrderId = demoOrderId;
+                    orderState.createdOrderId = demoId;
                     orderState.createdOrderDate = nowText;
 
-                    const demoOrders = JSON.parse(localStorage.getItem('wildchild_demo_orders') || '[]');
-                    demoOrders.unshift({
-                        orderId: demoOrderId,
+                    saveDemoOrderLocally({
+                        orderId: demoId,
                         orderDate: nowText,
                         prefix: orderState.prefix,
                         firstName: orderState.firstName,
@@ -1263,30 +1290,14 @@
                         fullName: orderState.fullName,
                         email: orderState.email,
                         phone: orderState.phone,
-                        amount: PAYMENT_CONFIG.price,
+                        amount: PAYMENT_CONFIG.amount,
                         items: PAYMENT_CONFIG.productName,
-                        slipUrl: orderState.slipDataUrl,
+                        slipUrl: orderState.slipPreviewDataUrl,
                         status: 'PENDING',
                         sentDate: '',
                         note: 'ระบบได้รับสลิปการโอนเงินแล้ว รอแอดมินตรวจสอบ (โหมดทดลอง)'
                     });
-                    localStorage.setItem('wildchild_demo_orders', JSON.stringify(demoOrders));
                 } else {
-                    const payload = {
-                        action: 'createOrder',
-                        prefix: orderState.prefix,
-                        firstName: orderState.firstName,
-                        lastName: orderState.lastName,
-                        fullName: orderState.fullName,
-                        email: orderState.email,
-                        phone: orderState.phone,
-                        amount: PAYMENT_CONFIG.price,
-                        productName: PAYMENT_CONFIG.productName,
-                        acceptedTerms: true,
-                        slipBase64: orderState.slipBase64,
-                        slipMimeType: orderState.slipMimeType
-                    };
-
                     const response = await fetch(getGasUrl(), {
                         method: 'POST',
                         redirect: 'follow',
@@ -1298,16 +1309,16 @@
                         throw new Error(`เซิร์ฟเวอร์ตอบกลับผิดพลาด (HTTP ${response.status})`);
                     }
 
-                    const result = await response.json();
-                    if (!result || !result.success) {
-                        throw new Error((result && result.message) || 'ไม่สามารถบันทึกคำสั่งซื้อได้');
+                    const data = await response.json();
+                    if (!data || !data.success) {
+                        throw new Error((data && data.message) || 'ไม่สามารถบันทึกคำสั่งซื้อลงชีทได้');
                     }
 
-                    orderState.createdOrderId = result.orderId || 'WC-SUCCESS';
-                    orderState.createdOrderDate = result.orderDate || formatThaiDateTime();
+                    orderState.createdOrderId = data.orderId || 'WC-SUCCESS';
+                    orderState.createdOrderDate = data.orderDate || formatThaiDateTime();
                 }
 
-                // แสดงข้อมูลสรุปในขั้นตอนที่ 4 และเปิดระบบติดตามสถานะ
+                // แสดงข้อมูลสรุปในขั้นตอนที่ 4
                 document.getElementById('doneOrderId').textContent = orderState.createdOrderId;
                 document.getElementById('doneFullName').textContent = orderState.fullName;
                 document.getElementById('doneEmail').textContent = orderState.email;
@@ -1316,10 +1327,10 @@
                 document.getElementById('backToIndexTrackLink').href = `index.html?track=${encodeURIComponent(orderState.phone)}`;
 
                 goToStep(4);
-                showToast('ส่งสลิปเรียบร้อย! กรอกเบอร์โทรเพื่อดูสถานะได้เลย');
+                showToast('ส่งคำสั่งซื้อและแนบสลิปเรียบร้อยแล้ว!');
             } catch (err) {
                 console.error('Submit order error:', err);
-                showGlobalAlert(`ไม่สามารถบันทึกคำสั่งซื้อได้: ${err.message} กรุณาลองกดส่งใหม่อีกครั้ง`, 'error');
+                showGlobalAlert(`บันทึกคำสั่งซื้อไม่สำเร็จ: ${err.message} (กรุณาลองกดส่งอีกครั้ง หรือติดต่อเพจ WILD CHILD)`, 'error');
             } finally {
                 btn.disabled = false;
                 icon.classList.remove('hidden');
@@ -1328,15 +1339,13 @@
             }
         }
 
-        /**
-         * ======================================================================
-         * 7. STEP 4: ระบบติดตามสถานะการจัดส่งด้วยเบอร์โทรศัพท์หลังแนบสลิป
-         * ======================================================================
-         */
         function copyDoneOrderId() {
-            copyToClipboardSafe(orderState.createdOrderId, 'คัดลอกรหัสคำสั่งซื้อเรียบร้อยแล้ว');
+            copyTextSafe(orderState.createdOrderId, 'คัดลอกรหัสคำสั่งซื้อเรียบร้อยแล้ว');
         }
 
+        /**
+         * 8. STEP 4: ระบบติดตามสถานะการจัดส่งด้วยเบอร์โทรศัพท์
+         */
         const trackAfterPhoneInput = document.getElementById('trackAfterPhoneInput');
         trackAfterPhoneInput.addEventListener('input', function () {
             this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
@@ -1351,26 +1360,28 @@
         function showTrackAfterAlert(msg, type = 'error') {
             const box = document.getElementById('trackAfterAlert');
             box.className = 'mt-4 p-4 rounded-2xl border text-sm font-semibold';
-            if (type === 'warning') {
-                box.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-200');
-            } else {
+            if (type === 'error') {
                 box.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+            } else if (type === 'warning') {
+                box.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+            } else {
+                box.classList.add('bg-ocean-50', 'text-ocean-800', 'border-ocean-200');
             }
             box.textContent = msg;
         }
 
-        function getTrackingStatusMeta(rawStatus) {
-            const st = String(rawStatus || 'PENDING').toUpperCase();
-            if (st === 'SENT' || st === 'จัดส่งแล้ว' || st === 'ส่งหนังสือแล้ว') {
+        function getTrackStatusMeta(rawStatus) {
+            const status = String(rawStatus || 'PENDING').toUpperCase();
+            if (status === 'SENT' || status === 'จัดส่งแล้ว' || status === 'ส่งหนังสือแล้ว') {
                 return { step: 3, label: 'จัดส่งอีบุ๊คและใบเสร็จทางอีเมลแล้ว', badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200', dotClass: 'bg-emerald-500', progressWidth: '100%' };
             }
-            if (st === 'VERIFIED' || st === 'ตรวจสอบแล้ว') {
-                return { step: 2, label: 'ตรวจยอดแล้ว กำลังจัดส่งอีบุ๊ค', badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200', dotClass: 'bg-sky-500', progressWidth: '55%' };
+            if (status === 'VERIFIED' || status === 'ตรวจสอบแล้ว') {
+                return { step: 2, label: 'ตรวจสอบยอดแล้ว กำลังจัดส่งอีบุ๊ค', badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200', dotClass: 'bg-sky-500', progressWidth: '55%' };
             }
-            if (st === 'REJECTED' || st === 'สลิปไม่ถูกต้อง') {
+            if (status === 'REJECTED' || status === 'สลิปไม่ถูกต้อง' || status === 'ยกเลิก') {
                 return { step: 0, label: 'พบปัญหาสลิป กรุณาติดต่อเพจ WILD CHILD', badgeClass: 'bg-red-100 text-red-800 border border-red-200', dotClass: 'bg-red-500', progressWidth: '0%' };
             }
-            return { step: 1, label: 'ได้รับสลิปแล้ว • รอแอดมินตรวจสอบ', badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200', dotClass: 'bg-amber-500', progressWidth: '22%' };
+            return { step: 1, label: 'ได้รับสลิปแล้ว • รอแอดมินตรวจสอบ', badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200', dotClass: 'bg-amber-500', progressWidth: '25%' };
         }
 
         function renderTrackAfterResults(orders) {
@@ -1379,21 +1390,21 @@
 
             if (!orders || orders.length === 0) {
                 container.classList.add('hidden');
-                showTrackAfterAlert('ไม่พบคำสั่งซื้อสำหรับเบอร์โทรศัพท์นี้ กรุณาตรวจสอบเบอร์โทร (รวมเลข 0 ตัวแรก)', 'warning');
+                showTrackAfterAlert('ไม่พบข้อมูลการสั่งซื้อสำหรับเบอร์โทรศัพท์นี้ กรุณาตรวจสอบเบอร์โทร (รวมเลข 0 ตัวแรก)', 'warning');
                 return;
             }
 
             orders.forEach(order => {
-                const meta = getTrackingStatusMeta(order.status);
+                const meta = getTrackStatusMeta(order.status);
                 const card = document.createElement('div');
-                card.className = 'bg-cream/60 rounded-3xl border-2 border-ocean-100 p-4 sm:p-5 shadow-sm';
+                card.className = 'bg-cream/60 rounded-3xl border-2 border-ocean-100 p-5 shadow-sm';
                 card.innerHTML = `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 border-b border-orange-100">
                         <div>
-                            <span class="text-[11px] text-slate-400">รหัสคำสั่งซื้อ</span>
+                            <span class="text-[11px] font-medium text-slate-400">รหัสคำสั่งซื้อ</span>
                             <p class="text-base font-extrabold text-ocean-900">${escapeHtml(order.orderId || '-')}</p>
                         </div>
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold ${meta.badgeClass} self-start sm:self-center">
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold ${meta.badgeClass} self-start sm:self-center">
                             <span class="w-2 h-2 rounded-full ${meta.dotClass}"></span>
                             ${escapeHtml(meta.label)}
                         </span>
@@ -1401,34 +1412,34 @@
 
                     <div class="py-4">
                         <div class="relative">
-                            <div class="absolute top-3.5 left-6 right-6 h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-ocean-500 to-emerald-500 rounded-full" style="width: ${meta.progressWidth}"></div>
+                            <div class="absolute top-4 left-6 right-6 h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-ocean-500 to-emerald-500 rounded-full transition-all duration-500" style="width: ${meta.progressWidth}"></div>
                             </div>
                             <div class="relative grid grid-cols-3 gap-2 text-center">
                                 <div class="flex flex-col items-center">
-                                    <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold ${meta.step >= 1 ? 'bg-ocean-600 text-white' : 'bg-slate-200 text-slate-500'}">1</div>
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${meta.step >= 1 ? 'bg-ocean-600 text-white shadow' : 'bg-slate-200 text-slate-500'}">1</div>
                                     <span class="mt-1.5 text-[11px] font-bold ${meta.step >= 1 ? 'text-ocean-900' : 'text-slate-400'}">รับสลิปแล้ว</span>
                                 </div>
                                 <div class="flex flex-col items-center">
-                                    <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold ${meta.step >= 2 ? 'bg-ocean-600 text-white' : 'bg-slate-200 text-slate-500'}">2</div>
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${meta.step >= 2 ? 'bg-ocean-600 text-white shadow' : 'bg-slate-200 text-slate-500'}">2</div>
                                     <span class="mt-1.5 text-[11px] font-bold ${meta.step >= 2 ? 'text-ocean-900' : 'text-slate-400'}">ตรวจยอดแล้ว</span>
                                 </div>
                                 <div class="flex flex-col items-center">
-                                    <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold ${meta.step >= 3 ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'}">✓</div>
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${meta.step >= 3 ? 'bg-emerald-500 text-white shadow' : 'bg-slate-200 text-slate-500'}">✓</div>
                                     <span class="mt-1.5 text-[11px] font-bold ${meta.step >= 3 ? 'text-emerald-700' : 'text-slate-400'}">ส่งอีเมลแล้ว</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-3.5 border border-orange-100 text-xs sm:text-sm space-y-1.5">
+                    <div class="bg-white rounded-2xl p-3.5 space-y-1.5 text-xs sm:text-sm border border-orange-100">
                         <div class="flex justify-between gap-2">
                             <span class="text-slate-500">ผู้สั่งซื้อ:</span>
                             <span class="font-bold text-ocean-900 text-right">${escapeHtml(order.fullName || '-')}</span>
                         </div>
                         <div class="flex justify-between gap-2">
                             <span class="text-slate-500">เบอร์โทร:</span>
-                            <span class="font-bold text-ocean-800">${escapeHtml(order.phone || '-')}</span>
+                            <span class="font-semibold text-slate-800">${escapeHtml(order.phone || '-')}</span>
                         </div>
                         <div class="flex justify-between gap-2">
                             <span class="text-slate-500">เวลาสั่งซื้อ:</span>
@@ -1436,7 +1447,7 @@
                         </div>
                         ${order.sentDate ? `
                         <div class="flex justify-between gap-2">
-                            <span class="text-slate-500">เวลาส่งอีเมล:</span>
+                            <span class="text-slate-500">เวลาจัดส่งอีเมล:</span>
                             <span class="font-bold text-emerald-700 text-right">${escapeHtml(order.sentDate)}</span>
                         </div>` : ''}
                         ${order.note ? `
@@ -1457,36 +1468,39 @@
 
             if (!phone || !phone.startsWith('0') || phone.length < 9 || phone.length > 10) {
                 document.getElementById('trackAfterResult').classList.add('hidden');
-                showTrackAfterAlert('กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก และต้องใส่เลข 0 ตัวแรกด้วย', 'error');
+                showTrackAfterAlert('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (9-10 หลัก และใส่เลข 0 ตัวแรก)', 'error');
                 return;
             }
 
-            const loadingEl = document.getElementById('trackAfterLoading');
-            const resultEl = document.getElementById('trackAfterResult');
+            const loading = document.getElementById('trackAfterLoading');
+            const result = document.getElementById('trackAfterResult');
             const btn = document.getElementById('trackAfterBtn');
 
-            loadingEl.classList.remove('hidden');
-            resultEl.classList.add('hidden');
+            loading.classList.remove('hidden');
+            result.classList.add('hidden');
             btn.disabled = true;
 
             try {
                 if (!isGasConfigured()) {
                     await new Promise(r => setTimeout(r, 400));
-                    const demoOrders = JSON.parse(localStorage.getItem('wildchild_demo_orders') || '[]');
-                    const matched = demoOrders.filter(o => String(o.phone) === phone);
+                    const localOrders = JSON.parse(localStorage.getItem('wildchild_demo_orders') || '[]');
+                    const matched = localOrders.filter(o => String(o.phone || '') === phone);
                     renderTrackAfterResults(matched);
                     return;
                 }
 
                 const res = await fetch(`${getGasUrl()}?action=trackOrder&phone=${encodeURIComponent(phone)}`, { method: 'GET', redirect: 'follow' });
-                if (!res.ok) throw new Error('ไม่สามารถเชื่อมต่อระบบได้');
+                if (!res.ok) throw new Error('ไม่สามารถเชื่อมต่อระบบตรวจสอบสถานะได้');
                 const data = await res.json();
-                if (!data || !data.success) throw new Error((data && data.message) || 'ไม่พบข้อมูล');
+                if (!data || !data.success) {
+                    throw new Error((data && data.message) || 'ตรวจสอบสถานะไม่สำเร็จ');
+                }
                 renderTrackAfterResults(data.orders || []);
             } catch (err) {
-                showTrackAfterAlert(`เกิดข้อผิดพลาดในการดึงสถานะ: ${err.message}`, 'error');
+                console.error('Track after order error:', err);
+                showTrackAfterAlert(`เกิดข้อผิดพลาด: ${err.message}`, 'error');
             } finally {
-                loadingEl.classList.add('hidden');
+                loading.classList.add('hidden');
                 btn.disabled = false;
             }
         }
@@ -1497,9 +1511,7 @@
         });
 
         /**
-         * ======================================================================
-         * 8. ดึงภาพโลโก้ หน้าปกหนังสือ ภาพ QR Code และข้อมูลบัญชีจาก Google Drive
-         * ======================================================================
+         * 9. โหลดโลโก้ หน้าปกหนังสือ ภาพ QR Code และข้อมูลบัญชีรับเงินจาก Google Drive / Sheet
          */
         function applySiteLogoToOrder(logoObj) {
             const favicon = document.getElementById('dynamicFavicon');
@@ -1548,6 +1560,7 @@
             if (imagesMap.book2 && imagesMap.book2.imageUrl) {
                 const bookImg = document.getElementById('orderSummaryBookImg');
                 if (bookImg) {
+                    delete bookImg.dataset.fb;
                     bookImg.onerror = function () {
                         if (imagesMap.book2.fallbackUrl && !this.dataset.fb) {
                             this.dataset.fb = '1';
@@ -1571,6 +1584,7 @@
 
                 const qrImg = document.getElementById('qrCodeImg');
                 if (qrImg) {
+                    delete qrImg.dataset.fb;
                     qrImg.onerror = function () {
                         if (imagesMap.qrPayment.fallbackUrl && !this.dataset.fb) {
                             this.dataset.fb = '1';
@@ -1623,11 +1637,10 @@
         }
 
         /**
-         * ตั้งค่าเริ่มต้นเมื่อโหลดหน้าเว็บ
+         * 10. เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จ
          */
         window.addEventListener('DOMContentLoaded', () => {
             applyPaymentConfig(PAYMENT_CONFIG);
-            document.getElementById('qrCodeImg').src = PAYMENT_CONFIG.qrImagePath;
             if (!isGasConfigured()) {
                 document.getElementById('demoModeBanner').classList.remove('hidden');
             }
