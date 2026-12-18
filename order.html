@@ -155,10 +155,10 @@
                     <li class="flex flex-col items-center">
                         <div id="stepDot4" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold bg-white text-slate-400 border-2 border-orange-200 transition-all">4</div>
                         <span id="stepLabel4" class="mt-1.5 text-[11px] sm:text-xs font-medium text-slate-400">ติดตามสถานะ</span>
-                    </li>
-                </ol>
-            </div>
-        </nav>
+        <!-- กล่องแจ้งเตือนเมื่อยังไม่เชื่อมต่อ Google Apps Script จริง (Demo Mode) -->
+        <div id="demoModeBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-sunny-50 border border-sunny-300 text-xs sm:text-sm text-amber-900 font-semibold text-center">
+            ⚠️ ขณะนี้หน้าเว็บทำงานในโหมดทดลอง (ยังไม่เชื่อมลิงก์ Google Apps Script) ข้อมูลจะยังไม่ถูกบันทึกลง Google Sheet
+        </div>
 
         <!-- กล่องแจ้งเตือนข้อผิดพลาดแบบรวม (ใช้แทน alert) -->
         <div id="globalAlert" class="hidden mb-5 p-4 rounded-2xl border text-sm font-semibold animate-fade-slide"></div>
@@ -716,18 +716,18 @@
 
         // แก้ไขรายละเอียดบัญชีรับเงินของร้านได้ที่นี่
         const PAYMENT_CONFIG = {
-            bankName: 'พร้อมเพย์ / ธนาคารกสิกรไทย',
-            accountName: 'เพจ WILD CHILD (ระบุชื่อบัญชีจริงที่นี่)',
-            accountNumber: '000-0-00000-0',
-            amount: 199,
-            qrImagePath: 'images/qr-payment.jpg',
-            productName: 'คู่มือ “ผู้ปกครอง” ฉบับนักสังคมสงเคราะห์: เลี้ยงลูกให้รอดในสังคมยุคใหม่ (PDF) + แถมฟรี Social Work CHILD Sessions 1'
-        };
+        function getGasUrl() {
+            return String(GAS_WEB_APP_URL || '').trim();
+        }
 
         function isGasConfigured() {
+            const url = getGasUrl();
+            // รองรับทั้งบัญชี Gmail ทั่วไป (/macros/s/...) และ Google Workspace (/a/macros/.../s/...)
             return Boolean(
-                GAS_WEB_APP_URL &&
-                GAS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')
+                url &&
+                url !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL' &&
+                url.startsWith('https://script.google.com/') &&
+                url.includes('/exec')
             );
         }
 
@@ -1235,22 +1235,26 @@
                         note: 'ระบบได้รับสลิปการโอนเงินเรียบร้อยแล้ว แอดมินกำลังตรวจสอบและจะจัดส่งอีบุ๊คพร้อมของแถมไปทางอีเมลโดยเร็วที่สุด'
                     });
                 } else {
-                    // ส่งข้อมูลจริงไปยัง Google Apps Script (ใช้ text/plain เพื่อลดปัญหา CORS Preflight)
-                    const response = await fetch(GAS_WEB_APP_URL, {
+                    // ส่งข้อมูลจริงไปยัง Google Apps Script (ใช้ text/plain + redirect: follow เพื่อลดปัญหา CORS)
+                    const response = await fetch(getGasUrl(), {
                         method: 'POST',
+                        redirect: 'follow',
                         headers: {
                             'Content-Type': 'text/plain;charset=utf-8'
                         },
                         body: JSON.stringify(payload)
                     });
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP Error: ${response.status}`);
+                    const rawText = await response.text();
+                    let result = null;
+                    try {
+                        result = JSON.parse(rawText);
+                    } catch (parseErr) {
+                        throw new Error('Google Apps Script ตอบกลับไม่ใช่ JSON (กรุณาตรวจสอบการ Deploy ว่าตั้ง "ผู้มีสิทธิ์เข้าถึง" เป็น "ทุกคน (Anyone)" และลิงก์ลงท้ายด้วย /exec)');
                     }
 
-                    const result = await response.json();
-                    if (!result.success) {
-                        throw new Error(result.message || 'ไม่สามารถบันทึกคำสั่งซื้อได้');
+                    if (!response.ok || !result || !result.success) {
+                        throw new Error((result && result.message) || `ไม่สามารถบันทึกคำสั่งซื้อได้ (HTTP ${response.status})`);
                     }
 
                     orderId = result.orderId || 'WC-ORDER';
@@ -1467,8 +1471,8 @@
                     return;
                 }
 
-                const url = `${GAS_WEB_APP_URL}?action=trackOrder&phone=${encodeURIComponent(phone)}`;
-                const response = await fetch(url, { method: 'GET' });
+                const url = `${getGasUrl()}?action=trackOrder&phone=${encodeURIComponent(phone)}`;
+                const response = await fetch(url, { method: 'GET', redirect: 'follow' });
                 if (!response.ok) throw new Error('Network error');
 
                 const data = await response.json();
@@ -1499,6 +1503,9 @@
             document.getElementById('payAccountName').textContent = PAYMENT_CONFIG.accountName;
             document.getElementById('payAccountNumber').textContent = PAYMENT_CONFIG.accountNumber;
             document.getElementById('qrCodeImg').src = PAYMENT_CONFIG.qrImagePath;
+            if (!isGasConfigured()) {
+                document.getElementById('demoModeBanner').classList.remove('hidden');
+            }
             updateTermsState();
         });
     </script>
