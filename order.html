@@ -155,6 +155,11 @@
                     <li class="flex flex-col items-center">
                         <div id="stepDot4" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold bg-white text-slate-400 border-2 border-orange-200 transition-all">4</div>
                         <span id="stepLabel4" class="mt-1.5 text-[11px] sm:text-xs font-medium text-slate-400">ติดตามสถานะ</span>
+                    </li>
+                </ol>
+            </div>
+        </nav>
+
         <!-- กล่องแจ้งเตือนเมื่อยังไม่เชื่อมต่อ Google Apps Script จริง (Demo Mode) -->
         <div id="demoModeBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-sunny-50 border border-sunny-300 text-xs sm:text-sm text-amber-900 font-semibold text-center">
             ⚠️ ขณะนี้หน้าเว็บทำงานในโหมดทดลอง (ยังไม่เชื่อมลิงก์ Google Apps Script) ข้อมูลจะยังไม่ถูกบันทึกลง Google Sheet
@@ -712,10 +717,18 @@
          * 1. การตั้งค่าเชื่อมต่อ Google Apps Script และข้อมูลบัญชีรับเงิน
          * ======================================================================
          */
-        const GAS_WEB_APP_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby46j9OEbGGVtBu80zipZQz0xiC6292jVR65MDnM003u0wZ94xyd838xv4v6kvaqi5JGg/exec';
 
         // แก้ไขรายละเอียดบัญชีรับเงินของร้านได้ที่นี่
         const PAYMENT_CONFIG = {
+            bankName: 'พร้อมเพย์ / โอนบัญชีธนาคาร',
+            accountName: 'เพจ WILD CHILD',
+            accountNumber: '000-0-00000-0',
+            amount: 199,
+            qrImagePath: 'images/qr-payment.jpg',
+            productName: 'คู่มือ “ผู้ปกครอง” ฉบับนักสังคมสงเคราะห์ (PDF) + แถมฟรี Social Work CHILD Sessions 1'
+        };
+
         function getGasUrl() {
             return String(GAS_WEB_APP_URL || '').trim();
         }
