@@ -83,11 +83,11 @@
 </head>
 <body class="bg-cream text-slate-800 font-sans antialiased selection:bg-coral-100 selection:text-coral-600 pb-28 sm:pb-24 overflow-x-hidden">
 
-    <!-- ==================== แถบนำทางด้านบนแบบ Mobile-First (Glass Header) ==================== -->
+    <!-- ==================== แถบนำทางด้านบนแบบ Mobile-First ==================== -->
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-lg border-b border-orange-100/80 shadow-[0_2px_16px_rgba(15,111,122,0.06)]">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-16">
-                <!-- แบรนด์ WILD CHILD -->
+                <!-- แบรนด์ WILD CHILD พร้อมโลโก้ -->
                 <a href="#top" class="flex items-center gap-2.5 group">
                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ocean-600 via-ocean-700 to-teal-500 flex items-center justify-center text-white shadow-md shadow-ocean-600/25 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
                         <img id="siteLogoImg" src="" alt="โลโก้ WILD CHILD" class="hidden w-full h-full object-cover bg-white">
@@ -112,7 +112,7 @@
                     <a href="#tracking" class="hover:text-ocean-700 transition-colors py-2">ติดตามสถานะ</a>
                 </nav>
 
-                <!-- ปุ่มลัดด้านขวา (เน้นกดง่ายบนมือถือ) -->
+                <!-- ปุ่มลัดด้านขวา -->
                 <div class="flex items-center gap-2">
                     <a href="#tracking" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-ocean-800 bg-ocean-50 hover:bg-ocean-100 border border-ocean-200/70 rounded-xl transition-colors">
                         <svg class="w-3.5 h-3.5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,18 +130,15 @@
 
     <main id="top">
 
-        <!-- ==================== HERO SECTION: โชว์หนังสือเด่น สีสันสดใส เน้นมือถือ ==================== -->
+        <!-- ==================== HERO SECTION ==================== -->
         <section class="relative overflow-hidden pt-7 pb-12 sm:pt-12 sm:pb-16 bg-gradient-to-b from-orange-50/90 via-cream to-cream">
-            <!-- วงกลมแสงสีพาสเทลตกแต่งพื้นหลัง -->
             <div class="pointer-events-none absolute -top-16 -right-20 w-72 h-72 rounded-full bg-gradient-to-br from-coral-200/50 to-sunny-300/40 blur-3xl animate-blob-pulse"></div>
             <div class="pointer-events-none absolute top-40 -left-24 w-72 h-72 rounded-full bg-gradient-to-tr from-ocean-100/80 to-teal-200/40 blur-3xl animate-blob-pulse"></div>
 
             <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-                    <!-- คอลัมน์ข้อความ (บนมือถือให้เห็นพาดหัวชัดเจนก่อน ตามด้วยภาพหนังสือ) -->
                     <div class="lg:col-span-7 text-center lg:text-left">
-                        <!-- แถบป้ายไฮไลต์ -->
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-coral-200 shadow-sm mb-4">
                             <span class="flex h-2.5 w-2.5 relative">
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral-400 opacity-75"></span>
@@ -150,31 +147,25 @@
                             <span class="text-xs sm:text-sm font-semibold text-ocean-900">E-Book ไฟล์ PDF อ่านได้ทันทีทุกอุปกรณ์</span>
                         </div>
 
-                        <!-- ชื่อหนังสือชัดเจน อ่านง่าย -->
                         <h1 class="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold text-ocean-900 leading-[1.25] tracking-tight">
                             คู่มือ <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral-500 via-orange-500 to-amber-500">“ผู้ปกครอง”</span><br>
                             ฉบับนักสังคมสงเคราะห์
                         </h1>
 
-                        <!-- ชื่อรองแบบแถบสีเด่น -->
                         <div class="mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-ocean-800 text-white text-sm sm:text-base font-semibold shadow-md shadow-ocean-800/20">
                             <span class="text-sunny-300">✦</span>
                             <span>เลี้ยงลูกให้รอดในสังคมยุคใหม่</span>
                             <span class="text-sunny-300">✦</span>
                         </div>
 
-                        <!-- คำโปรยอ่านสบายตาบนมือถือ -->
                         <p class="mt-4 text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
                             คู่มือคู่บ้านที่กลั่นกรองจากประสบการณ์จริงของนักสังคมสงเคราะห์ ช่วยให้คุณพ่อคุณแม่ <strong class="text-ocean-800 font-semibold">เข้าใจใจลูก รับมือพฤติกรรม และสร้างเกราะป้องกัน</strong> ในยุคดิจิทัลได้อย่างอบอุ่นและมั่นใจ
                         </p>
 
-                        <!-- ภาพหน้าปกหนังสือสำหรับจอมือถือ (แสดงตรงกลางให้เห็นทันทีโดยไม่ต้องเลื่อนไกล) -->
+                        <!-- ภาพหน้าปกหนังสือสำหรับจอมือถือ -->
                         <div class="mt-7 mb-7 lg:hidden flex justify-center">
                             <div class="relative w-[240px] sm:w-[270px]">
-                                <!-- วงแสงใต้หนังสือ -->
                                 <div class="absolute -inset-4 bg-gradient-to-tr from-ocean-500/25 via-coral-400/25 to-sunny-400/35 rounded-[2rem] blur-2xl"></div>
-
-                                <!-- ตัวหนังสือมีเอฟเฟกต์ลอยนุ่มๆ -->
                                 <div class="relative animate-float-book">
                                     <button type="button" onclick="openLightboxByIndex(0)" class="block w-full bg-white p-2.5 rounded-[1.75rem] shadow-[0_20px_45px_rgba(8,51,59,0.2)] border-2 border-white focus:outline-none">
                                         <img
@@ -186,13 +177,11 @@
                                         >
                                     </button>
 
-                                    <!-- สติกเกอร์ราคา 199.- -->
                                     <div class="absolute -top-3 -right-4 bg-gradient-to-br from-coral-500 to-rose-500 text-white px-3.5 py-2 rounded-2xl shadow-lg border-2 border-white rotate-6 text-center">
                                         <span class="block text-[10px] font-medium leading-none opacity-95">ราคาพิเศษ</span>
                                         <span class="block text-xl font-extrabold leading-tight">199.-</span>
                                     </div>
 
-                                    <!-- ป้ายของแถมฟรีมุมซ้ายล่าง -->
                                     <a href="#bonus" class="absolute -bottom-3 -left-4 bg-gradient-to-r from-sunny-400 to-amber-500 text-slate-900 px-3.5 py-1.5 rounded-2xl shadow-lg border-2 border-white -rotate-3 flex items-center gap-1.5 text-xs font-extrabold">
                                         <span>🎁</span>
                                         <span>แถมฟรี Sessions 1</span>
@@ -201,7 +190,7 @@
                             </div>
                         </div>
 
-                        <!-- การ์ดสรุปความคุ้มค่า (ราคา + ของแถม) -->
+                        <!-- การ์ดสรุปความคุ้มค่า -->
                         <div class="mt-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-orange-100 shadow-[0_10px_30px_rgba(255,90,54,0.08)] max-w-xl mx-auto lg:mx-0">
                             <div class="grid grid-cols-2 gap-3 items-center text-left">
                                 <div class="pr-2 border-r border-orange-100">
@@ -223,10 +212,9 @@
                             </div>
                         </div>
 
-                        <!-- ปุ่มสั่งซื้อหลักแบบมีแสงวิบวับ (Shimmer Effect) -->
+                        <!-- ปุ่มสั่งซื้อหลัก -->
                         <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
                             <a href="order.html" class="relative overflow-hidden group inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-extrabold text-white bg-gradient-to-r from-coral-500 via-orange-500 to-amber-500 hover:from-coral-600 hover:to-orange-600 rounded-2xl shadow-xl shadow-coral-500/30 transition-all active:scale-[0.98]">
-                                <!-- แสง Shimmer วิ่งผ่านปุ่ม -->
                                 <span class="pointer-events-none absolute inset-y-0 w-16 bg-white/30 blur-sm animate-shimmer-sweep"></span>
                                 <svg class="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
@@ -242,7 +230,6 @@
                             </a>
                         </div>
 
-                        <!-- แถบจุดเด่นสั้นๆ 3 อย่าง อ่านจบใน 3 วินาที -->
                         <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-medium text-slate-600">
                             <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-sm">
                                 <span class="text-emerald-500 font-bold">✓</span> สแกน QR จ่ายง่าย
@@ -256,7 +243,7 @@
                         </div>
                     </div>
 
-                    <!-- คอลัมน์ขวาสำหรับจอใหญ่ (Desktop 3D Book Showcase) -->
+                    <!-- คอลัมน์ขวาสำหรับจอใหญ่ -->
                     <div class="hidden lg:flex lg:col-span-5 justify-center">
                         <div class="relative w-full max-w-[330px]">
                             <div class="absolute -inset-5 bg-gradient-to-tr from-ocean-500/25 via-coral-400/25 to-sunny-400/35 rounded-[2.5rem] blur-2xl animate-blob-pulse"></div>
@@ -286,10 +273,9 @@
             </div>
         </section>
 
-        <!-- ==================== สไลด์แกลเลอรีภาพหนังสือที่ขาย (ภาพแนบที่ 2, 3, 4, 5) เน้นปัดนิ้วบนมือถือ ==================== -->
-        <section id="preview" class="py-12 sm:py-16 bg-white border-y border-orange-100/80 reveal-section opacity-0 translate-y-6 transition-all duration-700">
+        <!-- ==================== สไลด์แกลเลอรีภาพหนังสือที่ขาย (ภาพแนบที่ 2, 3, 4, 5) ==================== -->
+        <section id="preview" class="py-12 sm:py-16 bg-white border-y border-orange-100/80">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
-                <!-- หัวข้อส่วนตัวอย่าง -->
                 <div class="flex items-end justify-between gap-3 mb-6">
                     <div>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-50 text-ocean-700 text-xs font-bold border border-ocean-200/70">
@@ -303,7 +289,6 @@
                         </p>
                     </div>
 
-                    <!-- ปุ่มเลื่อนซ้าย-ขวา (กดสะดวกทั้งมือถือและคอม) -->
                     <div class="flex items-center gap-2 flex-shrink-0">
                         <button type="button" onclick="scrollGallery(-1)" aria-label="ภาพก่อนหน้า" class="w-10 h-10 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-800 border border-ocean-200/80 flex items-center justify-center active:scale-95 transition-all">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
@@ -314,9 +299,7 @@
                     </div>
                 </div>
 
-                <!-- แถบปัดภาพแบบ Snap Carousel บนมือถือ และกริด 4 ช่องบนจอใหญ่ -->
                 <div id="bookCarousel" class="flex lg:grid lg:grid-cols-4 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-3 -mx-4 px-4 lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-
                     <!-- ภาพแนบที่ 2 -->
                     <article class="snap-center shrink-0 w-[78vw] sm:w-[46vw] lg:w-auto bg-gradient-to-b from-cream to-white rounded-3xl border border-orange-100 shadow-md overflow-hidden flex flex-col group">
                         <button type="button" onclick="openLightboxByIndex(0)" class="relative block w-full aspect-[3/4] overflow-hidden bg-ocean-50 focus:outline-none">
@@ -404,10 +387,9 @@
                             <p class="text-xs text-slate-500 mt-1">พกพาง่ายในมือถือ เปิดทบทวนได้ทุกเมื่อ</p>
                         </div>
                     </article>
-
                 </div>
 
-                <!-- จุดบอกตำแหน่งสไลด์สำหรับมือถือ (Carousel Dots) -->
+                <!-- จุดบอกตำแหน่งสไลด์สำหรับมือถือ -->
                 <div id="carouselDots" class="flex lg:hidden items-center justify-center gap-2 mt-3">
                     <span class="w-6 h-2 rounded-full bg-coral-500 transition-all"></span>
                     <span class="w-2 h-2 rounded-full bg-orange-200 transition-all"></span>
@@ -417,17 +399,14 @@
             </div>
         </section>
 
-        <!-- ==================== ส่วนของแถมพิเศษ (ภาพแนบที่ 1: Social Work CHILD Sessions 1) ==================== -->
-        <section id="bonus" class="py-12 sm:py-16 bg-cream reveal-section opacity-0 translate-y-6 transition-all duration-700">
+        <!-- ==================== ส่วนของแถมพิเศษ (ภาพแนบที่ 1) ==================== -->
+        <section id="bonus" class="py-12 sm:py-16 bg-cream">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-ocean-900 via-ocean-800 to-teal-800 p-6 sm:p-10 text-white shadow-2xl shadow-ocean-900/20">
-                    <!-- วงแสงตกแต่งด้านหลัง -->
                     <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-sunny-400/20 blur-3xl"></div>
                     <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-coral-500/25 blur-3xl"></div>
 
                     <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-                        <!-- ภาพของแถม (ภาพแนบที่ 1) -->
                         <div class="lg:col-span-5 flex flex-col items-center">
                             <div class="relative w-full max-w-[250px] sm:max-w-[280px] group">
                                 <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap px-4 py-1.5 rounded-full bg-gradient-to-r from-sunny-400 to-amber-500 text-slate-900 text-xs font-extrabold shadow-lg animate-soft-bounce">
@@ -446,7 +425,6 @@
                             </div>
                         </div>
 
-                        <!-- รายละเอียดของแถม -->
                         <div class="lg:col-span-7 text-center lg:text-left">
                             <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-sunny-300 text-xs sm:text-sm font-bold">
                                 ✨ สิทธิพิเศษสำหรับทุกคำสั่งซื้อ
@@ -461,7 +439,6 @@
                                 ซื้อเพียง <strong class="text-white">199 บาท</strong> แต่ได้ครบทั้ง <strong class="text-sunny-300">อีบุ๊คคู่มือผู้ปกครอง</strong> และ <strong class="text-sunny-300">เอกสารแถม Social Work CHILD Sessions 1</strong> จัดส่งเป็นไฟล์ PDF ให้พร้อมกันทางอีเมลคู่กับใบเสร็จรับเงิน
                             </p>
 
-                            <!-- จุดเด่น 3 ข้ออ่านง่าย -->
                             <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                                 <div class="flex items-start gap-2.5 bg-white/10 border border-white/15 rounded-2xl p-3.5">
                                     <span class="w-6 h-6 rounded-full bg-sunny-400 text-slate-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
@@ -480,14 +457,13 @@
                                 </a>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== ทำไมเล่มนี้ถึงเหมาะกับคุณพ่อคุณแม่ยุคใหม่ ==================== -->
-        <section class="py-12 sm:py-16 bg-white border-y border-orange-100/80 reveal-section opacity-0 translate-y-6 transition-all duration-700">
+        <!-- ==================== จุดเด่นของหนังสือ ==================== -->
+        <section class="py-12 sm:py-16 bg-white border-y border-orange-100/80">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="text-center max-w-xl mx-auto mb-8">
                     <span class="inline-block px-3 py-1 rounded-full bg-coral-50 text-coral-600 text-xs font-bold">💡 สิ่งที่คุณจะได้รับจากเล่มนี้</span>
@@ -522,15 +498,14 @@
             </div>
         </section>
 
-        <!-- ==================== ขั้นตอนการสั่งซื้อ 3 สเต็ป + ข้อตกลงแบบพับเปิด-ปิดได้ (Accordion) ==================== -->
-        <section id="how-to-order" class="py-12 sm:py-16 bg-cream reveal-section opacity-0 translate-y-6 transition-all duration-700">
+        <!-- ==================== ขั้นตอนการสั่งซื้อ 3 สเต็ป + ข้อตกลง ==================== -->
+        <section id="how-to-order" class="py-12 sm:py-16 bg-cream">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="text-center max-w-xl mx-auto mb-9">
                     <span class="inline-block px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-bold">⚡ สั่งซื้อง่าย จบใน 2 นาที</span>
                     <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-ocean-900">ขั้นตอนการสั่งซื้อและรับไฟล์</h2>
                 </div>
 
-                <!-- 3 ขั้นตอนแบบการ์ดสีสดใส -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
                     <div class="relative bg-white p-5 sm:p-6 rounded-3xl border border-orange-100 shadow-sm flex md:flex-col items-start gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700 text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-md">1</div>
@@ -557,7 +532,7 @@
                     </div>
                 </div>
 
-                <!-- กล่องข้อตกลงและคำถามที่พบบ่อยแบบกดเปิด-ปิดได้ เพื่อไม่ให้จอมือถือรก -->
+                <!-- กล่องข้อตกลงแบบพับเปิด-ปิด -->
                 <div class="mt-7 max-w-3xl mx-auto space-y-3">
                     <div class="bg-white rounded-2xl border border-orange-200/80 overflow-hidden shadow-sm">
                         <button type="button" onclick="toggleAccordion('termsBody', 'termsIcon')" class="w-full px-5 py-4 flex items-center justify-between text-left gap-3">
@@ -580,8 +555,8 @@
             </div>
         </section>
 
-        <!-- ==================== ระบบติดตามสถานะการจัดส่ง (Order Tracking) ==================== -->
-        <section id="tracking" class="py-12 sm:py-16 bg-white border-t border-orange-100/80 reveal-section opacity-0 translate-y-6 transition-all duration-700">
+        <!-- ==================== ระบบติดตามสถานะการจัดส่ง ==================== -->
+        <section id="tracking" class="py-12 sm:py-16 bg-white border-t border-orange-100/80">
             <div class="max-w-2xl mx-auto px-4 sm:px-6">
                 <div class="rounded-[2rem] bg-gradient-to-b from-ocean-50/90 via-white to-white p-6 sm:p-8 border-2 border-ocean-200/70 shadow-xl shadow-ocean-900/5">
                     <div class="text-center mb-6">
@@ -596,7 +571,6 @@
                         </p>
                     </div>
 
-                    <!-- ฟอร์มกรอกเบอร์โทร (ช่องใหญ่ พิมพ์ง่ายบนมือถือ) -->
                     <form id="trackingForm" class="flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-ocean-600">
@@ -626,19 +600,15 @@
                         </button>
                     </form>
 
-                    <!-- กล่องแจ้งเตือน (Error / Warning / Info) -->
                     <div id="trackingAlert" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
 
-                    <!-- สถานะกำลังค้นหา -->
                     <div id="trackingLoading" class="hidden mt-6 py-6 text-center">
                         <div class="inline-block w-9 h-9 border-4 border-ocean-200 border-t-coral-500 rounded-full animate-spin"></div>
                         <p class="mt-3 text-sm text-ocean-800 font-semibold">กำลังตรวจสอบข้อมูลการสั่งซื้อ...</p>
                     </div>
 
-                    <!-- พื้นที่แสดงการ์ดผลลัพธ์การติดตาม -->
                     <div id="trackingResult" class="hidden mt-6 space-y-4"></div>
 
-                    <!-- ปุ่มทดลองกดง่ายๆ (แสดงเฉพาะก่อนเชื่อม Apps Script จริง) -->
                     <div id="demoHint" class="hidden mt-5 p-3.5 rounded-2xl bg-sunny-50 border border-sunny-200 text-xs text-amber-900 text-center">
                         <p class="font-bold mb-2">โหมดทดลองระบบ (ยังไม่ได้เชื่อม Apps Script URL) แตะเบอร์ด้านล่างเพื่อลองดูผลลัพธ์:</p>
                         <div class="flex flex-wrap items-center justify-center gap-2">
@@ -654,7 +624,7 @@
             </div>
         </section>
 
-        <!-- ==================== ปุ่มสั่งซื้อใหญ่ด้านล่างสุดของหน้า (Final CTA Banner) ==================== -->
+        <!-- ==================== ปุ่มสั่งซื้อใหญ่ด้านล่างสุด ==================== -->
         <section class="relative overflow-hidden py-14 sm:py-16 bg-gradient-to-br from-coral-500 via-orange-500 to-amber-500 text-white">
             <div class="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/15 blur-2xl"></div>
             <div class="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-ocean-900/20 blur-2xl"></div>
@@ -687,7 +657,7 @@
 
     </main>
 
-    <!-- ==================== ส่วนท้ายเว็บไซต์ (Footer) ==================== -->
+    <!-- ==================== ส่วนท้ายเว็บไซต์ ==================== -->
     <footer class="bg-ocean-900 text-teal-100/80 py-9">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center sm:text-left">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
@@ -711,7 +681,7 @@
         </div>
     </footer>
 
-    <!-- ==================== แถบปุ่มสั่งซื้อติดขอบล่างตลอดเวลา (Mobile Sticky Buy Bar) ==================== -->
+    <!-- ==================== แถบปุ่มสั่งซื้อติดขอบล่างตลอดเวลา ==================== -->
     <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-orange-100 shadow-[0_-6px_24px_rgba(8,51,59,0.1)]">
         <div class="max-w-5xl mx-auto px-4 py-2.5 sm:py-3 flex items-center justify-between gap-3">
             <div class="min-w-0">
@@ -735,9 +705,8 @@
         </div>
     </div>
 
-    <!-- ==================== Modal ขยายภาพเต็มจอ พร้อมปุ่มเลื่อนและปัดนิ้ว (Interactive Lightbox) ==================== -->
+    <!-- ==================== Modal ขยายภาพเต็มจอ (Lightbox) ==================== -->
     <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true">
-        <!-- แถบด้านบน: ตัวนับภาพและปุ่มปิด -->
         <div class="w-full max-w-3xl flex items-center justify-between mb-3">
             <span id="lightboxCounter" class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">1 / 5</span>
             <button type="button" onclick="closeLightbox()" aria-label="ปิดภาพขยาย" class="p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white active:scale-95 transition-all">
@@ -747,7 +716,6 @@
             </button>
         </div>
 
-        <!-- พื้นที่ภาพและปุ่มเลื่อนซ้าย-ขวา -->
         <div class="relative w-full max-w-3xl flex items-center justify-center">
             <button type="button" onclick="changeLightboxImage(-1)" aria-label="ภาพก่อนหน้า" class="absolute left-0 sm:-left-4 z-10 w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 text-white border border-white/20 flex items-center justify-center active:scale-95 transition-all">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
@@ -762,15 +730,14 @@
             </button>
         </div>
 
-        <!-- คำบรรยายใต้ภาพ -->
         <p id="lightboxCaption" class="mt-3.5 text-sm sm:text-base text-white font-semibold text-center max-w-xl"></p>
         <p class="mt-1 text-xs text-white/60">ปัดซ้าย-ขวา หรือกดลูกศรเพื่อเปลี่ยนภาพ</p>
     </div>
 
-    <!-- ==================== Toast แจ้งเตือนเล็กๆ มุมบน (แทน alert) ==================== -->
+    <!-- ==================== Toast แจ้งเตือนเล็กๆ ==================== -->
     <div id="toastMessage" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-ocean-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-white/15"></div>
 
-    <!-- ==================== JavaScript ควบคุมลูกเล่น แกลเลอรี และระบบติดตามสถานะ ==================== -->
+    <!-- ==================== JavaScript ควบคุมการทำงานของหน้าประชาสัมพันธ์ ==================== -->
     <script>
         /**
          * ลิงก์ Google Apps Script Web App URL สำหรับเชื่อมต่อระบบหลังบ้าน
@@ -783,7 +750,6 @@
 
         function isGasConfigured() {
             const url = getGasUrl();
-            // รองรับทั้งบัญชี Gmail ทั่วไป (/macros/s/...) และ Google Workspace (/a/macros/.../s/...)
             return Boolean(
                 url &&
                 url !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL' &&
@@ -826,7 +792,7 @@
         let currentLightboxIndex = 0;
 
         /**
-         * ข้อมูลจำลองสำหรับทดสอบระบบติดตามสถานะก่อนนำขึ้นระบบจริง
+         * ข้อมูลจำลองสำหรับทดสอบระบบติดตามสถานะก่อนเชื่อมระบบจริง
          */
         const DEMO_ORDERS = {
             '0812345678': [
@@ -840,7 +806,7 @@
                     amount: 199,
                     status: 'SENT',
                     sentDate: '18/12/2026 14:40',
-                    note: 'จัดส่งไฟล์อีบุ๊ค ของแถม และใบเสร็จรับเงินไปยังอีเมลเรียบร้อยแล้ว (หากไม่พบในกล่องขาเข้า กรุณาตรวจโฟลเดอร์ Spam/จดหมายขยะ)'
+                    note: 'จัดส่งไฟล์อีบุ๊ค ของแถม และใบเสร็จรับเงินไปยังอีเมลเรียบร้อยแล้ว'
                 }
             ],
             '0899999999': [
@@ -854,7 +820,7 @@
                     amount: 199,
                     status: 'PENDING',
                     sentDate: '',
-                    note: 'ระบบได้รับสลิปการโอนเงินแล้ว แอดมินกำลังตรวจสอบและจะจัดส่งอีบุ๊คเข้าอีเมลโดยเร็วที่สุด'
+                    note: 'ระบบได้รับสลิปการโอนเงินแล้ว แอดมินกำลังตรวจสอบ'
                 }
             ]
         };
@@ -871,24 +837,21 @@
             bookCarousel.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
         }
 
-        // อัปเดตจุดบอกตำแหน่งสไลด์เมื่อผู้ใช้ปัดนิ้วบนมือถือ
         if (bookCarousel && carouselDots) {
             bookCarousel.addEventListener('scroll', () => {
                 const cardWidth = bookCarousel.firstElementChild ? bookCarousel.firstElementChild.offsetWidth + 16 : 280;
                 const activeIndex = Math.min(3, Math.max(0, Math.round(bookCarousel.scrollLeft / cardWidth)));
                 const dots = carouselDots.children;
                 for (let i = 0; i < dots.length; i++) {
-                    if (i === activeIndex) {
-                        dots[i].className = 'w-6 h-2 rounded-full bg-coral-500 transition-all';
-                    } else {
-                        dots[i].className = 'w-2 h-2 rounded-full bg-orange-200 transition-all';
-                    }
+                    dots[i].className = i === activeIndex
+                        ? 'w-6 h-2 rounded-full bg-coral-500 transition-all'
+                        : 'w-2 h-2 rounded-full bg-orange-200 transition-all';
                 }
             }, { passive: true });
         }
 
         /**
-         * ==================== ระบบ Lightbox ดูภาพขยายพร้อมปัดซ้าย-ขวา ====================
+         * ==================== ระบบ Lightbox ดูภาพขยาย ====================
          */
         function renderLightboxImage() {
             const item = GALLERY_IMAGES[currentLightboxIndex];
@@ -922,7 +885,6 @@
             document.body.classList.remove('overflow-hidden');
         }
 
-        // รองรับการปัดนิ้วซ้าย-ขวาใน Lightbox บนมือถือ
         let touchStartX = 0;
         const lightboxModal = document.getElementById('lightboxModal');
         lightboxModal.addEventListener('touchstart', (e) => {
@@ -930,11 +892,8 @@
         }, { passive: true });
 
         lightboxModal.addEventListener('touchend', (e) => {
-            const touchEndX = e.changedTouches[0].screenX;
-            const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 45) {
-                changeLightboxImage(diff > 0 ? 1 : -1);
-            }
+            const diff = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 45) changeLightboxImage(diff > 0 ? 1 : -1);
         }, { passive: true });
 
         lightboxModal.addEventListener('click', (e) => {
@@ -949,7 +908,7 @@
         });
 
         /**
-         * ==================== ระบบเปิด-ปิด Accordion ====================
+         * ==================== Accordion / Toast / Copy ====================
          */
         function toggleAccordion(bodyId, iconId) {
             const body = document.getElementById(bodyId);
@@ -959,9 +918,6 @@
             icon.classList.toggle('rotate-180');
         }
 
-        /**
-         * ==================== แจ้งเตือน Toast และคัดลอกรหัสคำสั่งซื้อ ====================
-         */
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toastMessage');
@@ -992,7 +948,6 @@
          */
         const trackPhoneInput = document.getElementById('trackPhoneInput');
         trackPhoneInput.addEventListener('input', function () {
-            // รับเฉพาะตัวเลขและคงเลข 0 ตัวแรกไว้เสมอ
             this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
         });
 
@@ -1037,39 +992,15 @@
         function getStatusMeta(rawStatus) {
             const status = String(rawStatus || 'PENDING').toUpperCase();
             if (status === 'SENT' || status === 'จัดส่งแล้ว' || status === 'ส่งหนังสือแล้ว') {
-                return {
-                    step: 3,
-                    label: 'จัดส่งอีบุ๊คและใบเสร็จทางอีเมลแล้ว',
-                    badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
-                    dotClass: 'bg-emerald-500',
-                    progressWidth: '100%'
-                };
+                return { step: 3, label: 'จัดส่งอีบุ๊คและใบเสร็จทางอีเมลแล้ว', badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200', dotClass: 'bg-emerald-500', progressWidth: '100%' };
             }
             if (status === 'VERIFIED' || status === 'ตรวจสอบแล้ว') {
-                return {
-                    step: 2,
-                    label: 'ตรวจสอบยอดแล้ว กำลังจัดส่งอีบุ๊ค',
-                    badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200',
-                    dotClass: 'bg-sky-500',
-                    progressWidth: '55%'
-                };
+                return { step: 2, label: 'ตรวจสอบยอดแล้ว กำลังจัดส่งอีบุ๊ค', badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200', dotClass: 'bg-sky-500', progressWidth: '55%' };
             }
             if (status === 'REJECTED' || status === 'สลิปไม่ถูกต้อง' || status === 'ยกเลิก') {
-                return {
-                    step: 0,
-                    label: 'พบปัญหาสลิป กรุณาติดต่อเพจ WILD CHILD',
-                    badgeClass: 'bg-red-100 text-red-800 border border-red-200',
-                    dotClass: 'bg-red-500',
-                    progressWidth: '0%'
-                };
+                return { step: 0, label: 'พบปัญหาสลิป กรุณาติดต่อเพจ WILD CHILD', badgeClass: 'bg-red-100 text-red-800 border border-red-200', dotClass: 'bg-red-500', progressWidth: '0%' };
             }
-            return {
-                step: 1,
-                label: 'ได้รับสลิปแล้ว • รอแอดมินตรวจสอบ',
-                badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200',
-                dotClass: 'bg-amber-500',
-                progressWidth: '20%'
-            };
+            return { step: 1, label: 'ได้รับสลิปแล้ว • รอแอดมินตรวจสอบ', badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200', dotClass: 'bg-amber-500', progressWidth: '20%' };
         }
 
         function renderTrackingResults(orders, isDemoMode) {
@@ -1085,7 +1016,7 @@
             if (isDemoMode) {
                 const notice = document.createElement('div');
                 notice.className = 'p-3 rounded-2xl bg-sunny-50 border border-sunny-200 text-xs text-amber-800 text-center font-medium';
-                notice.textContent = 'กำลังแสดงข้อมูลตัวอย่าง (Demo) เมื่อนำลิงก์ Google Apps Script มาเชื่อมต่อ ระบบจะแสดงข้อมูลจริงอัตโนมัติ';
+                notice.textContent = 'กำลังแสดงข้อมูลตัวอย่าง (Demo)';
                 container.appendChild(notice);
             }
 
@@ -1112,7 +1043,6 @@
                         </span>
                     </div>
 
-                    <!-- แถบ Progress Stepper ชัดเจนบนมือถือ -->
                     <div class="py-5">
                         <div class="relative">
                             <div class="absolute top-4 left-6 right-6 h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -1135,7 +1065,6 @@
                         </div>
                     </div>
 
-                    <!-- รายละเอียดออเดอร์ -->
                     <div class="bg-cream rounded-2xl p-4 space-y-2 text-sm border border-orange-100/80">
                         <div class="flex justify-between gap-2">
                             <span class="text-slate-500 shrink-0">ผู้สั่งซื้อ:</span>
@@ -1194,16 +1123,52 @@
 
             try {
                 if (!isGasConfigured()) {
-                    await new Promise(resolve => setTimeout(resolve, 500));
+                    await new Promise(resolve => setTimeout(resolve, 450));
                     renderTrackingResults(DEMO_ORDERS[phone] || [], true);
                     return;
                 }
 
                 const url = `${getGasUrl()}?action=trackOrder&phone=${encodeURIComponent(phone)}`;
                 const response = await fetch(url, { method: 'GET', redirect: 'follow' });
-                if (!response.ok) throw new Error('Network error');
+                if (!response.ok) throw new Error('ไม่สามารถเชื่อมต่อระบบได้');
 
                 const data = await response.json();
+                if (!data || !data.success) {
+                    throw new Error((data && data.message) || 'ไม่สามารถตรวจสอบข้อมูลได้');
+                }
+                renderTrackingResults(data.orders || [], false);
+            } catch (err) {
+                console.error('Track order error:', err);
+                showTrackingAlert(`เกิดข้อผิดพลาดในการตรวจสอบสถานะ: ${err.message}`, 'error');
+            } finally {
+                loadingEl.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        }
+
+        document.getElementById('trackingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            handleTrackOrder(trackPhoneInput.value);
+        });
+
+        /**
+         * ==================== ดึงโลโก้และภาพประชาสัมพันธ์จาก Google Drive ====================
+         */
+        function setImageWithFallback(imgEl, primaryUrl, fallbackUrl, placeholderUrl) {
+            if (!imgEl || !primaryUrl) return;
+            delete imgEl.dataset.fb;
+            imgEl.onerror = function () {
+                if (fallbackUrl && !this.dataset.fb) {
+                    this.dataset.fb = '1';
+                    this.src = fallbackUrl;
+                } else {
+                    this.onerror = null;
+                    if (placeholderUrl) this.src = placeholderUrl;
+                }
+            };
+            imgEl.src = primaryUrl;
+        }
+
         function applySiteLogoToIndex(logoObj) {
             const favicon = document.getElementById('dynamicFavicon');
             const appleIcon = document.getElementById('dynamicAppleIcon');
@@ -1278,7 +1243,6 @@
                 const item = imagesMap[binding.key];
                 if (!item || !item.imageUrl) return;
 
-                // อัปเดตรายการภาพใน Lightbox ให้แสดงภาพจาก Google Drive ด้วย
                 if (GALLERY_IMAGES[binding.galleryIdx]) {
                     GALLERY_IMAGES[binding.galleryIdx].src = item.imageUrl;
                     if (item.fallbackUrl) {
@@ -1286,7 +1250,6 @@
                     }
                 }
 
-                // อัปเดต <img> บนหน้าเว็บทุกจุดที่ผูกกับตำแหน่งภาพนั้น
                 binding.imgIds.forEach(id => {
                     const imgEl = document.getElementById(id);
                     const ph = GALLERY_IMAGES[binding.galleryIdx] ? GALLERY_IMAGES[binding.galleryIdx].fallback : '';
@@ -1297,8 +1260,6 @@
 
         async function loadPromoImagesFromDrive() {
             const cacheKey = 'wildchild_promo_images_cache';
-
-            // แสดงภาพจากแคชก่อนทันทีเพื่อให้เปิดหน้าเว็บได้ไวไม่กระพริบ
             try {
                 const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
                 if (cached) applyPromoImagesToPage(cached);
@@ -1316,9 +1277,7 @@
                 const data = await res.json();
                 if (data && data.success && data.images) {
                     applyPromoImagesToPage(data.images);
-                    try {
-                        localStorage.setItem(cacheKey, JSON.stringify(data.images));
-                    } catch (e) {}
+                    try { localStorage.setItem(cacheKey, JSON.stringify(data.images)); } catch (e) {}
                 }
             } catch (err) {
                 console.warn('ไม่สามารถดึงภาพประชาสัมพันธ์จาก Google Drive:', err);
@@ -1326,14 +1285,13 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            initScrollReveal();
             loadPromoImagesFromDrive();
 
             if (!isGasConfigured()) {
                 document.getElementById('demoHint').classList.remove('hidden');
             }
 
-            // รองรับการส่งเบอร์โทรมาจากหน้า order.html ผ่านพารามิเตอร์ ?track=08xxxxxxxx
+            // รองรับการส่งเบอร์โทรมาจากหน้า order.html ผ่าน ?track=08xxxxxxxx
             const params = new URLSearchParams(window.location.search);
             const trackPhoneParam = params.get('track');
             if (trackPhoneParam) {
