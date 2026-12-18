@@ -759,18 +759,18 @@
 
     <!-- ==================== JavaScript ควบคุมลูกเล่น แกลเลอรี และระบบติดตามสถานะ ==================== -->
     <script>
-        /**
-         * ======================================================================
-         * การตั้งค่าการเชื่อมต่อ Google Apps Script (Web App URL)
-         * ======================================================================
-         * เมื่อ Deploy ไฟล์ code.gs เสร็จแล้ว ให้นำลิงก์ /exec มาใส่ตรงนี้
-         */
-        const GAS_WEB_APP_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+        function getGasUrl() {
+            return String(GAS_WEB_APP_URL || '').trim();
+        }
 
         function isGasConfigured() {
+            const url = getGasUrl();
+            // รองรับทั้งบัญชี Gmail ทั่วไป (/macros/s/...) และ Google Workspace (/a/macros/.../s/...)
             return Boolean(
-                GAS_WEB_APP_URL &&
-                GAS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')
+                url &&
+                url !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL' &&
+                url.startsWith('https://script.google.com/') &&
+                url.includes('/exec')
             );
         }
 
@@ -1181,8 +1181,8 @@
                     return;
                 }
 
-                const url = `${GAS_WEB_APP_URL}?action=trackOrder&phone=${encodeURIComponent(phone)}`;
-                const response = await fetch(url, { method: 'GET' });
+                const url = `${getGasUrl()}?action=trackOrder&phone=${encodeURIComponent(phone)}`;
+                const response = await fetch(url, { method: 'GET', redirect: 'follow' });
                 if (!response.ok) throw new Error('Network error');
 
                 const data = await response.json();
