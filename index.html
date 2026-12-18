@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>คู่มือ “ผู้ปกครอง” ฉบับนักสังคมสงเคราะห์ | WILD CHILD E-Book</title>
     <meta name="description" content="อีบุ๊คไฟล์ PDF ราคา 199 บาท คู่มือผู้ปกครอง ฉบับนักสังคมสงเคราะห์: เลี้ยงลูกให้รอดในสังคมยุคใหม่ แถมฟรีเอกสาร Social Work CHILD Sessions 1">
+    <link id="dynamicFavicon" rel="icon" href="">
+    <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 
     <!-- โหลดฟอนต์ Prompt (อ่านง่าย สวยงามบนมือถือ) และ Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,8 +89,9 @@
             <div class="flex items-center justify-between h-16">
                 <!-- แบรนด์ WILD CHILD -->
                 <a href="#top" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ocean-600 via-ocean-700 to-teal-500 flex items-center justify-center text-white shadow-md shadow-ocean-600/25 group-hover:scale-105 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ocean-600 via-ocean-700 to-teal-500 flex items-center justify-center text-white shadow-md shadow-ocean-600/25 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+                        <img id="siteLogoImg" src="" alt="โลโก้ WILD CHILD" class="hidden w-full h-full object-cover bg-white">
+                        <svg id="siteLogoFallback" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                         </svg>
                     </div>
@@ -688,11 +691,14 @@
     <footer class="bg-ocean-900 text-teal-100/80 py-9">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center sm:text-left">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
-                <div>
-                    <p class="text-white font-extrabold text-base">เพจ WILD CHILD • คู่มือผู้ปกครองฉบับนักสังคมสงเคราะห์</p>
-                    <p class="text-xs text-teal-200/70 mt-1">
-                        สงวนลิขสิทธิ์ ห้ามเผยแพร่ ส่งต่อ หรือคัดลอก • หากไม่ได้รับหนังสือภายใน 7 วัน กรุณาติดต่อเพจ WILD CHILD
-                    </p>
+                <div class="flex flex-col sm:flex-row items-center gap-3">
+                    <img id="footerLogoImg" src="" alt="โลโก้ WILD CHILD" class="hidden w-11 h-11 rounded-2xl object-cover bg-white border border-white/20 shadow-sm shrink-0">
+                    <div>
+                        <p class="text-white font-extrabold text-base">เพจ WILD CHILD • คู่มือผู้ปกครองฉบับนักสังคมสงเคราะห์</p>
+                        <p class="text-xs text-teal-200/70 mt-1">
+                            สงวนลิขสิทธิ์ ห้ามเผยแพร่ ส่งต่อ หรือคัดลอก • หากไม่ได้รับหนังสือภายใน 7 วัน กรุณาติดต่อเพจ WILD CHILD
+                        </p>
+                    </div>
                 </div>
                 <div class="flex items-center gap-4 text-xs sm:text-sm font-medium">
                     <a href="order.html" class="text-sunny-300 hover:text-sunny-400 transition-colors">สั่งซื้ออีบุ๊ค</a>
@@ -1198,67 +1204,67 @@
                 if (!response.ok) throw new Error('Network error');
 
                 const data = await response.json();
-                if (data.success) {
-                    renderTrackingResults(data.orders || [], false);
-                } else {
-                    showTrackingAlert(data.message || 'ไม่พบข้อมูลการสั่งซื้อสำหรับเบอร์โทรศัพท์นี้', 'warning');
-                }
-            } catch (error) {
-                console.error('Tracking Error:', error);
-                showTrackingAlert('ไม่สามารถเชื่อมต่อระบบตรวจสอบสถานะได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง', 'error');
-            } finally {
-                loadingEl.classList.add('hidden');
-                submitBtn.disabled = false;
-            }
-        }
+        function applySiteLogoToIndex(logoObj) {
+            const favicon = document.getElementById('dynamicFavicon');
+            const appleIcon = document.getElementById('dynamicAppleIcon');
+            const headerImg = document.getElementById('siteLogoImg');
+            const headerFb = document.getElementById('siteLogoFallback');
+            const footerImg = document.getElementById('footerLogoImg');
 
-        document.getElementById('trackingForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            handleTrackOrder(trackPhoneInput.value);
-        });
-
-        /**
-         * ==================== แอนิเมชันเผยเนื้อหาเมื่อเลื่อนหน้าจอ (Scroll Reveal) ====================
-         */
-        function initScrollReveal() {
-            const sections = document.querySelectorAll('.reveal-section');
-            if (!('IntersectionObserver' in window)) {
-                sections.forEach(sec => sec.classList.remove('opacity-0', 'translate-y-6'));
+            if (!logoObj || !logoObj.imageUrl) {
+                if (headerImg) headerImg.classList.add('hidden');
+                if (headerFb) headerFb.classList.remove('hidden');
+                if (footerImg) footerImg.classList.add('hidden');
                 return;
             }
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.remove('opacity-0', 'translate-y-6');
-                        observer.unobserve(entry.target);
+            const iconUrl = logoObj.imageUrl.includes('sz=w1200')
+                ? logoObj.imageUrl.replace('sz=w1200', 'sz=w256')
+                : logoObj.imageUrl;
+            if (favicon) favicon.href = iconUrl;
+            if (appleIcon) appleIcon.href = iconUrl;
+
+            if (headerImg) {
+                delete headerImg.dataset.fb;
+                headerImg.onload = function () {
+                    this.classList.remove('hidden');
+                    if (headerFb) headerFb.classList.add('hidden');
+                };
+                headerImg.onerror = function () {
+                    if (logoObj.fallbackUrl && !this.dataset.fb) {
+                        this.dataset.fb = '1';
+                        this.src = logoObj.fallbackUrl;
+                    } else {
+                        this.classList.add('hidden');
+                        if (headerFb) headerFb.classList.remove('hidden');
                     }
-                });
-            }, { threshold: 0.08 });
+                };
+                headerImg.src = logoObj.imageUrl;
+            }
 
-            sections.forEach(sec => observer.observe(sec));
-        }
-
-        /**
-         * ==================== ดึงภาพประชาสัมพันธ์จาก Google Drive มาแสดงอัตโนมัติ ====================
-         */
-        function setImageWithFallback(imgEl, primaryUrl, secondaryUrl, placeholderUrl) {
-            if (!imgEl || !primaryUrl) return;
-            imgEl.onerror = function () {
-                if (secondaryUrl && !this.dataset.triedSecondary) {
-                    this.dataset.triedSecondary = '1';
-                    this.src = secondaryUrl;
-                } else {
-                    this.onerror = null;
-                    if (placeholderUrl) this.src = placeholderUrl;
-                }
-            };
-            delete imgEl.dataset.triedSecondary;
-            imgEl.src = primaryUrl;
+            if (footerImg) {
+                delete footerImg.dataset.fb;
+                footerImg.onload = function () {
+                    this.classList.remove('hidden');
+                };
+                footerImg.onerror = function () {
+                    if (logoObj.fallbackUrl && !this.dataset.fb) {
+                        this.dataset.fb = '1';
+                        this.src = logoObj.fallbackUrl;
+                    } else {
+                        this.classList.add('hidden');
+                    }
+                };
+                footerImg.src = logoObj.imageUrl;
+            }
         }
 
         function applyPromoImagesToPage(imagesMap) {
             if (!imagesMap || typeof imagesMap !== 'object') return;
+
+            if (imagesMap.siteLogo) {
+                applySiteLogoToIndex(imagesMap.siteLogo);
+            }
 
             const slotBindings = [
                 { key: 'book2', galleryIdx: 0, imgIds: ['heroMobileBookImg', 'heroDesktopBookImg', 'carouselBook2Img'] },
