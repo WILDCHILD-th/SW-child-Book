@@ -107,6 +107,7 @@
         <section class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-orange-100 shadow-[0_8px_24px_rgba(255,90,54,0.07)] mb-5">
             <div class="flex items-center gap-3.5 sm:gap-4">
                 <img
+                    id="orderSummaryBookImg"
                     src="images/book-2.jpg"
                     alt="คู่มือผู้ปกครอง ฉบับนักสังคมสงเคราะห์"
                     onerror="this.onerror=null; this.src='https://placehold.co/240x320/0F6F7A/ffffff?text=E-Book%0A199.-';"
@@ -1509,6 +1510,73 @@
         });
 
         /**
+         * ดึงภาพหน้าปกหนังสือและภาพ QR Code จาก Google Drive ที่แอดมินตั้งค่าไว้มาแสดงอัตโนมัติ
+         */
+        function applyOrderPromoImages(imagesMap) {
+            if (!imagesMap || typeof imagesMap !== 'object') return;
+
+            if (imagesMap.book2 && imagesMap.book2.imageUrl) {
+                const bookImg = document.getElementById('orderSummaryBookImg');
+                if (bookImg) {
+                    bookImg.onerror = function () {
+                        if (imagesMap.book2.fallbackUrl && !this.dataset.fb) {
+                            this.dataset.fb = '1';
+                            this.src = imagesMap.book2.fallbackUrl;
+                        } else {
+                            this.onerror = null;
+                            this.src = 'https://placehold.co/240x320/0F6F7A/ffffff?text=E-Book%0A199.-';
+                        }
+                    };
+                    bookImg.src = imagesMap.book2.imageUrl;
+                }
+            }
+
+            if (imagesMap.qrPayment && imagesMap.qrPayment.imageUrl) {
+                const qrImg = document.getElementById('qrCodeImg');
+                if (qrImg) {
+                    qrImg.onerror = function () {
+                        if (imagesMap.qrPayment.fallbackUrl && !this.dataset.fb) {
+                            this.dataset.fb = '1';
+                            this.src = imagesMap.qrPayment.fallbackUrl;
+                        } else {
+                            this.onerror = null;
+                            this.src = PAYMENT_CONFIG.qrImagePath;
+                        }
+                    };
+                    qrImg.src = imagesMap.qrPayment.imageUrl;
+                }
+            }
+        }
+
+        async function loadOrderPromoImagesFromDrive() {
+            const cacheKey = 'wildchild_promo_images_cache';
+            try {
+                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                if (cached) applyOrderPromoImages(cached);
+            } catch (e) {}
+
+            try {
+                if (!isGasConfigured()) {
+                    const demoPromo = JSON.parse(localStorage.getItem('wildchild_demo_promo_images') || 'null');
+                    if (demoPromo) applyOrderPromoImages(demoPromo);
+                    return;
+                }
+
+                const res = await fetch(`${getGasUrl()}?action=getPromoImages`, { method: 'GET', redirect: 'follow' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.success && data.images) {
+                    applyOrderPromoImages(data.images);
+                    try {
+                        localStorage.setItem(cacheKey, JSON.stringify(data.images));
+                    } catch (e) {}
+                }
+            } catch (err) {
+                console.warn('ไม่สามารถโหลดภาพจาก Google Drive:', err);
+            }
+        }
+
+        /**
          * ตั้งค่าเริ่มต้นเมื่อโหลดหน้าเว็บ
          */
         window.addEventListener('DOMContentLoaded', () => {
@@ -1520,6 +1588,7 @@
                 document.getElementById('demoModeBanner').classList.remove('hidden');
             }
             updateTermsState();
+            loadOrderPromoImagesFromDrive();
         });
     </script>
 </body>
