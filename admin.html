@@ -219,82 +219,82 @@
                     type="button"
                     id="tabBtnPromo"
                     onclick="switchAdminTab('promo')"
-                    class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all"
-                >
-                    <span>🖼️ ภาพหน้าร้าน</span>
-                    <span id="promoCountTabBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-coral-100 text-coral-600 font-bold">0/6</span>
-                </button>
-            </div>
+            <!-- ==================== TAB 3: จัดการภาพหน้าประชาสัมพันธ์ & ตั้งค่าบัญชีรับเงิน ==================== -->
+            <section id="promoTabSection" class="hidden space-y-5 animate-fade-slide">
 
-            <!-- ==================== TAB 1: ระบบจัดการคำสั่งซื้อ & ตรวจสลิป ==================== -->
-            <section id="ordersTabSection" class="space-y-5 animate-fade-slide">
+                <!-- การ์ดตั้งค่าบัญชีรับเงิน (แก้ไขได้ทันทีในระบบแอดมิน) -->
+                <div class="bg-white rounded-[2rem] p-5 sm:p-7 border-2 border-ocean-200/80 shadow-sm">
+                    <div class="flex items-start gap-3 pb-4 mb-5 border-b border-orange-100">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">ตั้งค่าบัญชีรับเงิน (แสดงบนหน้าสั่งซื้อ)</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">
+                                แก้ไขชื่อธนาคาร ชื่อบัญชี และเลขบัญชี/พร้อมเพย์ ได้จากที่นี่ ข้อมูลจะอัปเดตไปที่หน้า <strong class="text-coral-600">order.html</strong> อัตโนมัติทันที
+                            </p>
+                        </div>
+                    </div>
 
-                <!-- การ์ดสถิติสรุปภาพรวม 4 ช่อง -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-orange-100 shadow-sm">
-                        <span class="text-xs font-semibold text-slate-500">คำสั่งซื้อทั้งหมด</span>
-                        <p id="statTotalOrders" class="mt-1 text-2xl sm:text-3xl font-extrabold text-ocean-900">0</p>
-                        <span class="text-[11px] text-slate-400">รายการ</span>
-                    </div>
-                    <div class="bg-gradient-to-br from-amber-50 to-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200/80 shadow-sm">
-                        <span class="text-xs font-bold text-amber-800">รอตรวจสลิป / รอส่ง</span>
-                        <p id="statPendingOrders" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-600">0</p>
-                        <span class="text-[11px] text-amber-700/80">ต้องดำเนินการ</span>
-                    </div>
-                    <div class="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-4 sm:p-5 border border-emerald-200/80 shadow-sm">
-                        <span class="text-xs font-bold text-emerald-800">จัดส่งอีเมลแล้ว</span>
-                        <p id="statSentOrders" class="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-600">0</p>
-                        <span class="text-[11px] text-emerald-700/80">ส่งหนังสือ+ใบเสร็จแล้ว</span>
-                    </div>
-                    <div class="bg-gradient-to-br from-ocean-800 to-ocean-900 rounded-3xl p-4 sm:p-5 text-white shadow-md">
-                        <span class="text-xs font-medium text-teal-100">ยอดขายรวม (บาท)</span>
-                        <p id="statTotalRevenue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-sunny-300">0</p>
-                        <span class="text-[11px] text-teal-200/80">ไม่รวมรายการยกเลิก</span>
-                    </div>
-                </div>
+                    <form id="adminPaymentConfigForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label for="adminBankNameInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
+                                    ธนาคาร / ช่องทาง <span class="text-coral-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="adminBankNameInput"
+                                    placeholder="เช่น ธนาคารกสิกรไทย"
+                                    class="w-full px-4 py-3 text-sm font-semibold bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
+                                >
+                            </div>
 
-                <!-- แถบค้นหาและตัวกรองสถานะ -->
-                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-orange-100 shadow-sm space-y-3.5">
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <div class="relative flex-1">
-                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                                </svg>
-                            </span>
-                            <input
-                                type="text"
-                                id="orderSearchInput"
-                                placeholder="ค้นหาชื่อ, เบอร์โทร (08...), อีเมล หรือรหัสคำสั่งซื้อ..."
-                                class="w-full pl-11 pr-4 py-3 text-sm bg-cream/70 border border-orange-200 rounded-2xl focus:outline-none focus:bg-white focus:border-ocean-500 focus:ring-4 focus:ring-ocean-500/10 transition-all"
+                            <div>
+                                <label for="adminAccountNameInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
+                                    ชื่อบัญชี <span class="text-coral-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="adminAccountNameInput"
+                                    placeholder="เช่น นางสาว สมใจ ใจดี / เพจ WILD CHILD"
+                                    class="w-full px-4 py-3 text-sm font-semibold bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="adminAccountNumberInput" class="block text-sm font-bold text-ocean-900 mb-1.5">
+                                    เลขบัญชี / พร้อมเพย์ <span class="text-coral-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="adminAccountNumberInput"
+                                    placeholder="เช่น 046-3-28420-2"
+                                    class="w-full px-4 py-3 text-sm font-extrabold tracking-wide bg-white border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-ocean-500 transition-all"
+                                >
+                            </div>
+                        </div>
+
+                        <div id="paymentConfigAlert" class="hidden p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <p id="paymentConfigUpdatedText" class="text-xs text-slate-400 font-medium">
+                                พร้อมแก้ไขข้อมูลบัญชีรับเงิน
+                            </p>
+                            <button
+                                type="submit"
+                                id="savePaymentConfigBtn"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-sm font-extrabold shadow-md active:scale-[0.98] transition-all disabled:opacity-60"
                             >
+                                <span>💾 บันทึกข้อมูลบัญชีรับเงิน</span>
+                            </button>
                         </div>
-
-                        <!-- ตัวกรองสถานะ -->
-                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-                            <button type="button" data-filter="ALL" onclick="setOrderFilter('ALL')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-ocean-700 text-white shadow-sm transition-all">ทั้งหมด</button>
-                            <button type="button" data-filter="PENDING" onclick="setOrderFilter('PENDING')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-amber-50 transition-all">รอตรวจสลิป</button>
-                            <button type="button" data-filter="SENT" onclick="setOrderFilter('SENT')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-emerald-50 transition-all">ส่งแล้ว</button>
-                            <button type="button" data-filter="REJECTED" onclick="setOrderFilter('REJECTED')" class="filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-red-50 transition-all">สลิปมีปัญหา</button>
-                        </div>
-                    </div>
+                    </form>
                 </div>
 
-                <!-- สถานะโหลดข้อมูล -->
-                <div id="ordersLoadingState" class="hidden py-12 text-center bg-white rounded-3xl border border-orange-100">
-                    <div class="inline-block w-10 h-10 border-4 border-ocean-200 border-t-coral-500 rounded-full animate-spin"></div>
-                    <p class="mt-3 text-sm font-bold text-ocean-800">กำลังโหลดข้อมูลคำสั่งซื้อจากระบบ...</p>
-                </div>
-
-                <!-- รายการคำสั่งซื้อ (แสดงแบบการ์ดสวยบนมือถือ และกริด/รายการอ่านง่ายบนคอม) -->
-                <div id="ordersListContainer" class="space-y-3.5"></div>
-
-            </section>
-
-            <!-- ==================== TAB 2: คลังไฟล์หนังสือ & ของแถมสำหรับส่งอัตโนมัติ ==================== -->
-            <section id="filesTabSection" class="hidden space-y-6 animate-fade-slide">
-
-                <!-- การ์ดฟอร์มเพิ่มไฟล์หนังสือ / เอกสารของแถมหลายรายการ -->
+                <!-- การ์ดอัปโหลดภาพประชาสัมพันธ์และ QR Code -->
                 <div class="bg-white rounded-[2rem] p-5 sm:p-7 border border-orange-100 shadow-sm">
                     <div class="flex items-start gap-3 pb-4 mb-5 border-b border-orange-100">
                         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-coral-500 to-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
@@ -716,6 +716,12 @@
             orders: [],
             bookFiles: [],
             promoImages: {},
+            paymentConfig: {
+                bankName: 'ธนาคารกสิกรไทย',
+                accountName: 'เพจ WILD CHILD',
+                accountNumber: '046-3-28420-2',
+                updatedAt: ''
+            },
             selectedOrder: null,
             extraOrderFiles: [], // ไฟล์แถมพิเศษที่แอดมินเพิ่มเฉพาะออเดอร์ใน Modal ส่งเมล
             pendingConfirmCallback: null
@@ -933,14 +939,31 @@
                 }
 
                 const storedPromo = JSON.parse(localStorage.getItem('wildchild_demo_promo_images') || '{}');
+                const storedPayment = JSON.parse(localStorage.getItem('wildchild_demo_payment_config') || 'null');
 
                 return {
                     orders: Array.from(mergedMap.values()),
                     files: storedBooks,
-                    promoImages: storedPromo && typeof storedPromo === 'object' ? storedPromo : {}
+                    promoImages: storedPromo && typeof storedPromo === 'object' ? storedPromo : {},
+                    paymentConfig: storedPayment || {
+                        bankName: 'ธนาคารกสิกรไทย',
+                        accountName: 'เพจ WILD CHILD',
+                        accountNumber: '046-3-28420-2',
+                        updatedAt: ''
+                    }
                 };
             } catch (err) {
-                return { orders: [...DEFAULT_DEMO_ORDERS], files: [...DEFAULT_DEMO_BOOKS], promoImages: {} };
+                return {
+                    orders: [...DEFAULT_DEMO_ORDERS],
+                    files: [...DEFAULT_DEMO_BOOKS],
+                    promoImages: {},
+                    paymentConfig: {
+                        bankName: 'ธนาคารกสิกรไทย',
+                        accountName: 'เพจ WILD CHILD',
+                        accountNumber: '046-3-28420-2',
+                        updatedAt: ''
+                    }
+                };
             }
         }
 
@@ -949,6 +972,7 @@
                 localStorage.setItem('wildchild_demo_orders', JSON.stringify(adminState.orders));
                 localStorage.setItem('wildchild_demo_books', JSON.stringify(adminState.bookFiles));
                 localStorage.setItem('wildchild_demo_promo_images', JSON.stringify(adminState.promoImages || {}));
+                localStorage.setItem('wildchild_demo_payment_config', JSON.stringify(adminState.paymentConfig || {}));
             } catch (err) {
                 console.warn('Demo storage save warning:', err);
             }
@@ -1055,6 +1079,7 @@
                     adminState.orders = demoData.orders;
                     adminState.bookFiles = demoData.files;
                     adminState.promoImages = demoData.promoImages || {};
+                    adminState.paymentConfig = demoData.paymentConfig || adminState.paymentConfig;
                 } else {
                     const url = `${getGasUrl()}?action=adminGetData&adminKey=${encodeURIComponent(adminState.adminKey)}`;
                     const response = await fetch(url, { method: 'GET', redirect: 'follow' });
@@ -1072,11 +1097,15 @@
                     adminState.orders = Array.isArray(data.orders) ? data.orders : [];
                     adminState.bookFiles = Array.isArray(data.files) ? data.files : [];
                     adminState.promoImages = (data.promoImages && typeof data.promoImages === 'object') ? data.promoImages : {};
+                    if (data.paymentConfig && typeof data.paymentConfig === 'object') {
+                        adminState.paymentConfig = data.paymentConfig;
+                    }
                 }
 
                 renderDashboardStats();
                 renderOrdersList();
                 renderBookLibrary();
+                renderPaymentConfigForm();
                 renderPromoImagesManager();
 
                 if (showFeedback) showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
@@ -1971,9 +2000,106 @@
 
         /**
          * ======================================================================
-         * 8.5 จัดการภาพประชาสัมพันธ์ & QR Code (เก็บใน Google Drive) (Tab 3)
+         * 8.5 จัดการตั้งค่าบัญชีรับเงิน & ภาพประชาสัมพันธ์ (เก็บใน Google Drive) (Tab 3)
          * ======================================================================
          */
+        function renderPaymentConfigForm() {
+            const cfg = adminState.paymentConfig || {};
+            const bankEl = document.getElementById('adminBankNameInput');
+            const nameEl = document.getElementById('adminAccountNameInput');
+            const numEl = document.getElementById('adminAccountNumberInput');
+            const updEl = document.getElementById('paymentConfigUpdatedText');
+
+            if (bankEl) bankEl.value = cfg.bankName || 'ธนาคารกสิกรไทย';
+            if (nameEl) nameEl.value = cfg.accountName || 'เพจ WILD CHILD';
+            if (numEl) numEl.value = cfg.accountNumber || '046-3-28420-2';
+            if (updEl) {
+                updEl.textContent = cfg.updatedAt
+                    ? `อัปเดตล่าสุดเมื่อ: ${cfg.updatedAt}`
+                    : 'ข้อมูลนี้จะถูกนำไปแสดงในหน้าสั่งซื้อ order.html อัตโนมัติ';
+            }
+        }
+
+        function showPaymentConfigAlert(msg, type = 'error') {
+            const box = document.getElementById('paymentConfigAlert');
+            if (!box) return;
+            box.className = 'p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold';
+            if (type === 'success') {
+                box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+            } else {
+                box.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+            }
+            box.textContent = msg;
+        }
+
+        document.getElementById('adminPaymentConfigForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('paymentConfigAlert');
+            if (alertBox) alertBox.classList.add('hidden');
+
+            const bankName = document.getElementById('adminBankNameInput').value.trim();
+            const accountName = document.getElementById('adminAccountNameInput').value.trim();
+            const accountNumber = document.getElementById('adminAccountNumberInput').value.trim();
+
+            if (!bankName || !accountName || !accountNumber) {
+                showPaymentConfigAlert('กรุณากรอก ธนาคาร/ช่องทาง, ชื่อบัญชี และเลขบัญชี/พร้อมเพย์ ให้ครบทุกช่อง', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('savePaymentConfigBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳ กำลังบันทึกข้อมูลบัญชี...</span>';
+
+            try {
+                if (!isGasConfigured()) {
+                    await new Promise(r => setTimeout(r, 400));
+                    adminState.paymentConfig = {
+                        bankName,
+                        accountName,
+                        accountNumber,
+                        updatedAt: formatThaiDateTime()
+                    };
+                    saveDemoStorage();
+                } else {
+                    const res = await fetch(getGasUrl(), {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'adminSavePaymentConfig',
+                            adminKey: adminState.adminKey,
+                            bankName,
+                            accountName,
+                            accountNumber
+                        })
+                    });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.message || 'บันทึกข้อมูลบัญชีไม่สำเร็จ');
+                    adminState.paymentConfig = data.paymentConfig || {
+                        bankName,
+                        accountName,
+                        accountNumber,
+                        updatedAt: formatThaiDateTime()
+                    };
+                }
+
+                // อัปเดตแคชในเบราว์เซอร์เพื่อให้เปิดหน้า order.html แล้วเห็นทันที
+                try {
+                    localStorage.setItem('wildchild_payment_config_cache', JSON.stringify(adminState.paymentConfig));
+                } catch (e) {}
+
+                renderPaymentConfigForm();
+                showPaymentConfigAlert('✓ บันทึกข้อมูลบัญชีรับเงินเรียบร้อยแล้ว! หน้าสั่งซื้อจะอัปเดตเป็นข้อมูลใหม่ทันที', 'success');
+                showToast('บันทึกข้อมูลบัญชีรับเงินเรียบร้อยแล้ว');
+            } catch (err) {
+                console.error('Save payment config error:', err);
+                showPaymentConfigAlert(`เกิดข้อผิดพลาด: ${err.message}`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>💾 บันทึกข้อมูลบัญชีรับเงิน</span>';
+            }
+        });
+
         function compressPromoImage(file, maxDimension = 1400, quality = 0.86) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
