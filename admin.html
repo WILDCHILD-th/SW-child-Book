@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>ระบบแอดมิน | คู่มือผู้ปกครอง ฉบับนักสังคมสงเคราะห์ - WILD CHILD</title>
     <meta name="robots" content="noindex, nofollow">
+    <link id="dynamicFavicon" rel="icon" href="">
+    <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 
     <!-- โหลดฟอนต์ Prompt และ Inter ให้เข้าชุดกับ index.html และ order.html -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,8 +78,9 @@
     <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-ocean-900 via-ocean-800 to-teal-900 flex items-center justify-center p-4 overflow-y-auto">
         <div class="w-full max-w-md bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-white/20 animate-pop-in">
             <div class="text-center mb-6">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ocean-600 to-coral-500 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-ocean-700/25">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ocean-600 to-coral-500 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-ocean-700/25 overflow-hidden">
+                    <img id="adminLoginLogoImg" src="" alt="โลโก้ WILD CHILD" class="hidden w-full h-full object-cover bg-white">
+                    <svg id="adminLoginLogoFallback" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
                 </div>
@@ -147,8 +150,9 @@
         <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-lg border-b border-orange-100 shadow-[0_2px_14px_rgba(8,51,59,0.06)]">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ocean-700 to-teal-500 text-white flex items-center justify-center shadow-md shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ocean-700 to-teal-500 text-white flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+                        <img id="adminHeaderLogoImg" src="" alt="โลโก้ WILD CHILD" class="hidden w-full h-full object-cover bg-white">
+                        <svg id="adminHeaderLogoFallback" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                         </svg>
                     </div>
@@ -222,7 +226,7 @@
                     class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all"
                 >
                     <span>🖼️ ภาพหน้าร้าน</span>
-                    <span id="promoCountTabBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-sunny-100 text-amber-800 font-bold">0/6</span>
+                    <span id="promoCountTabBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-sunny-100 text-amber-800 font-bold">0/7</span>
                 </button>
             </div>
 
@@ -498,9 +502,9 @@
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">จัดการภาพประชาสัมพันธ์ & QR Code</h2>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-ocean-900">จัดการโลโก้ ภาพประชาสัมพันธ์ & QR Code</h2>
                                 <p class="text-xs sm:text-sm text-slate-500">
-                                    อัปโหลดภาพจากมือถือ/คอมได้เลย ระบบจะเก็บลงโฟลเดอร์ <strong class="text-ocean-800">Google Drive</strong> และดึงไปแสดงที่หน้า <strong class="text-coral-600">index.html</strong> และ <strong class="text-coral-600">order.html</strong> อัตโนมัติทันที
+                                    อัปโหลดโลโก้และภาพจากมือถือ/คอมได้เลย ระบบจะเก็บลงโฟลเดอร์ <strong class="text-ocean-800">Google Drive</strong> และดึงไปแสดงทั้งบน <strong class="text-coral-600">แท็บเบราว์เซอร์ (Favicon)</strong>, หน้า <strong class="text-coral-600">index.html</strong>, <strong class="text-coral-600">order.html</strong> และ <strong class="text-coral-600">admin.html</strong> อัตโนมัติทันที
                                 </p>
                             </div>
                         </div>
@@ -798,9 +802,17 @@
         };
 
         /**
-         * ตำแหน่งภาพหน้าประชาสัมพันธ์และหน้าสั่งซื้อที่แอดมินจัดการได้ผ่าน Google Drive
+         * ตำแหน่งภาพโลโก้ หน้าประชาสัมพันธ์ และหน้าสั่งซื้อที่แอดมินจัดการได้ผ่าน Google Drive
          */
         const PROMO_SLOTS = [
+            {
+                slotKey: 'siteLogo',
+                badge: '⭐ โลโก้ร้าน & แท็บเบราว์เซอร์',
+                title: 'โลโก้เพจ WILD CHILD (Favicon + หัวเว็บทุกหน้า)',
+                desc: 'แสดงบนแท็บบาร์เบราว์เซอร์ และหัวเว็บหน้า index.html, order.html, admin.html (แนะนำภาพสี่เหลี่ยมจัตุรัส PNG/JPG)',
+                defaultSrc: 'images/logo.png',
+                placeholder: 'https://placehold.co/400x400/0F6F7A/ffffff?text=LOGO%0AWILD+CHILD'
+            },
             {
                 slotKey: 'book2',
                 badge: 'ภาพแนบที่ 2 • หน้าปกหลัก',
@@ -1177,487 +1189,19 @@
                 renderBookLibrary();
                 renderPaymentConfigForm();
                 renderPromoImagesManager();
+                applyAdminSiteLogo(adminState.promoImages ? adminState.promoImages.siteLogo : null);
+                try {
+                    localStorage.setItem('wildchild_promo_images_cache', JSON.stringify(adminState.promoImages || {}));
+                } catch (e) {}
 
                 if (showFeedback) showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
-            } catch (err) {
-                console.error('Load admin data error:', err);
-                showToast(`เกิดข้อผิดพลาด: ${err.message}`);
-            } finally {
-                loadingEl.classList.add('hidden');
-                refreshIcon.classList.remove('animate-spin');
-            }
-        }
-
-        /**
-         * ======================================================================
-         * 5. สลับแท็บ & แสดงสถิติ + รายการคำสั่งซื้อ
-         * ======================================================================
-         */
-        function switchAdminTab(tabName) {
-            adminState.activeTab = tabName;
-            const isOrders = tabName === 'orders';
-            const isFiles = tabName === 'files';
-            const isPromo = tabName === 'promo';
-
-            document.getElementById('ordersTabSection').classList.toggle('hidden', !isOrders);
-            document.getElementById('filesTabSection').classList.toggle('hidden', !isFiles);
-            document.getElementById('promoTabSection').classList.toggle('hidden', !isPromo);
-
-            const activeCls = 'flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-extrabold bg-ocean-700 text-white shadow transition-all';
-            const inactiveCls = 'flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-ocean-50 transition-all';
-
-            document.getElementById('tabBtnOrders').className = isOrders ? activeCls : inactiveCls;
-            document.getElementById('tabBtnFiles').className = isFiles ? activeCls : inactiveCls;
-            document.getElementById('tabBtnPromo').className = isPromo ? activeCls : inactiveCls;
-        }
-
-        function normalizeOrderStatus(raw) {
-            const s = String(raw || 'PENDING').toUpperCase();
-            if (s === 'SENT' || s === 'จัดส่งแล้ว' || s === 'ส่งหนังสือแล้ว') return 'SENT';
-            if (s === 'REJECTED' || s === 'สลิปไม่ถูกต้อง' || s === 'ยกเลิก') return 'REJECTED';
-            return 'PENDING';
-        }
-
-        function renderDashboardStats() {
-            let pendingCount = 0;
-            let sentCount = 0;
-            let totalRevenue = 0;
-
-            adminState.orders.forEach(o => {
-                const status = normalizeOrderStatus(o.status);
-                const amount = Number(o.amount) || 199;
-                if (status === 'PENDING') pendingCount++;
-                if (status === 'SENT') sentCount++;
-                if (status !== 'REJECTED') totalRevenue += amount;
-            });
-
-            document.getElementById('statTotalOrders').textContent = adminState.orders.length.toLocaleString();
-            document.getElementById('statPendingOrders').textContent = pendingCount.toLocaleString();
-            document.getElementById('statSentOrders').textContent = sentCount.toLocaleString();
-            document.getElementById('statTotalRevenue').textContent = totalRevenue.toLocaleString();
-
-            document.getElementById('pendingOrdersTabBadge').textContent = pendingCount;
-            document.getElementById('filesCountTabBadge').textContent = adminState.bookFiles.length;
-            const uploadedPromoCount = PROMO_SLOTS.filter(s => Boolean(adminState.promoImages && adminState.promoImages[s.slotKey])).length;
-            document.getElementById('promoCountTabBadge').textContent = `${uploadedPromoCount}/${PROMO_SLOTS.length}`;
-        }
-
-        function setOrderFilter(status) {
-            adminState.filterStatus = status;
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                const isActive = btn.dataset.filter === status;
-                btn.className = isActive
-                    ? 'filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-ocean-700 text-white shadow-sm transition-all'
-                    : 'filter-pill px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-ocean-50 transition-all';
-            });
-            renderOrdersList();
-        }
-
-        document.getElementById('orderSearchInput').addEventListener('input', function () {
-            adminState.searchQuery = this.value.trim().toLowerCase();
-            renderOrdersList();
-        });
-
-        function renderOrdersList() {
-            const container = document.getElementById('ordersListContainer');
-            container.innerHTML = '';
-
-            const filtered = adminState.orders.filter(order => {
-                const status = normalizeOrderStatus(order.status);
-                if (adminState.filterStatus !== 'ALL' && status !== adminState.filterStatus) {
-                    return false;
-                }
-                if (adminState.searchQuery) {
-                    const haystack = [
-                        order.orderId,
-                        order.fullName,
-                        order.email,
-                        order.phone,
-                        order.receiptNo
-                    ].join(' ').toLowerCase();
-                    if (!haystack.includes(adminState.searchQuery)) return false;
-                }
-                return true;
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-10 text-center border border-orange-100">
-                        <p class="text-3xl mb-2">📭</p>
-                        <p class="text-base font-bold text-ocean-900">ไม่พบรายการคำสั่งซื้อในเงื่อนไขนี้</p>
-                        <p class="text-xs text-slate-500 mt-1">ลองเปลี่ยนตัวกรองสถานะ หรือกดปุ่มรีเฟรชเพื่อดึงรายการใหม่</p>
-                    </div>
-                `;
-                return;
-            }
-
-            filtered.forEach(order => {
-                const status = normalizeOrderStatus(order.status);
-                let badgeHtml = '';
-                let cardBorder = 'border-orange-100';
-
-                if (status === 'SENT') {
-                    badgeHtml = '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>ส่งหนังสือ+ใบเสร็จแล้ว</span>';
-                    cardBorder = 'border-emerald-200/80';
-                } else if (status === 'REJECTED') {
-                    badgeHtml = '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200"><span class="w-2 h-2 rounded-full bg-red-500"></span>สลิปมีปัญหา</span>';
-                    cardBorder = 'border-red-200';
-                } else {
-                    badgeHtml = '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300"><span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>รอตรวจสลิป / รอส่ง</span>';
-                    cardBorder = 'border-amber-200';
-                }
-
-                const safeId = escapeHtml(order.orderId);
-                const card = document.createElement('article');
-                card.className = `bg-white rounded-3xl p-4 sm:p-5 border-2 ${cardBorder} shadow-sm hover:shadow-md transition-shadow`;
-                card.innerHTML = `
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <!-- ข้อมูลลูกค้าและคำสั่งซื้อ -->
-                        <div class="space-y-2 flex-1 min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-sm sm:text-base font-extrabold text-ocean-900">${safeId}</span>
-                                ${badgeHtml}
-                                <span class="text-xs font-semibold text-slate-400">🕒 ${escapeHtml(order.orderDate || '-')}</span>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm bg-cream/80 p-3 rounded-2xl border border-orange-100/80">
-                                <div>
-                                    <span class="text-[11px] text-slate-400 block">ผู้สั่งซื้อ</span>
-                                    <span class="font-bold text-slate-800">${escapeHtml(order.fullName || '-')}</span>
-                                </div>
-                                <div>
-                                    <span class="text-[11px] text-slate-400 block">อีเมลรับอีบุ๊ค</span>
-                                    <span class="font-bold text-ocean-700 break-all">${escapeHtml(order.email || '-')}</span>
-                                </div>
-                                <div>
-                                    <span class="text-[11px] text-slate-400 block">เบอร์โทรศัพท์ / ยอดโอน</span>
-                                    <span class="font-extrabold text-ocean-900">${escapeHtml(order.phone || '-')}</span>
-                                    <span class="ml-1.5 px-2 py-0.5 rounded-lg bg-coral-50 text-coral-600 text-[11px] font-extrabold">${escapeHtml(order.amount || 199)}.-</span>
-                                </div>
-                            </div>
-
-                            ${order.sentDate ? `
-                                <p class="text-xs text-emerald-700 font-semibold">
-                                    ✓ ส่งเมื่อ: ${escapeHtml(order.sentDate)} ${order.receiptNo ? `• เลขที่ใบเสร็จ: ${escapeHtml(order.receiptNo)}` : ''} ${order.sentFiles ? `• ไฟล์ที่ส่ง: ${escapeHtml(order.sentFiles)}` : ''}
-                                </p>
-                            ` : ''}
-
-                            ${order.note ? `
-                                <p class="text-xs text-slate-500"><strong>หมายเหตุ:</strong> ${escapeHtml(order.note)}</p>
-                            ` : ''}
-                        </div>
-
-                        <!-- ปุ่มจัดการด้านขวา (กดง่ายบนมือถือ) -->
-                        <div class="flex flex-row lg:flex-col gap-2 shrink-0 lg:w-48">
-                            <button
-                                type="button"
-                                onclick="openSlipPopup('${safeId}')"
-                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-ocean-50 hover:bg-ocean-100 text-ocean-800 border border-ocean-200 text-xs sm:text-sm font-bold transition-colors"
-                            >
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                </svg>
-                                <span>ดูสลิป</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                onclick="openSendEmailModal('${safeId}')"
-                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl ${status === 'SENT' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-gradient-to-r from-coral-500 to-orange-500 hover:from-coral-600 hover:to-orange-600'} text-white text-xs sm:text-sm font-extrabold shadow-sm active:scale-[0.98] transition-all"
-                            >
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                </svg>
-                                <span>${status === 'SENT' ? 'ส่งซ้ำ / แถมเพิ่ม' : 'ส่งหนังสือ + ใบเสร็จ'}</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        /**
-         * ======================================================================
-         * 6. ป๊อปอัปดูภาพสลิป (Slip Popup Modal) และปฏิเสธสลิป
-         * ======================================================================
-         */
-        function getOrderById(orderId) {
-            return adminState.orders.find(o => String(o.orderId) === String(orderId)) || null;
-        }
-
-        function openSlipPopup(orderId) {
-            const order = getOrderById(orderId);
-            if (!order) return;
-
-            adminState.selectedOrder = order;
-
-            document.getElementById('slipModalTitle').textContent = `คำสั่งซื้อ ${order.orderId}`;
-            document.getElementById('slipModalCustomer').textContent = order.fullName || '-';
-            document.getElementById('slipModalPhone').textContent = order.phone || '-';
-            document.getElementById('slipModalEmail').textContent = order.email || '-';
-            document.getElementById('slipModalAmountDate').textContent = `${order.amount || 199} บาท (${order.orderDate || '-'})`;
-
-            const imgEl = document.getElementById('slipModalImage');
-            const extLink = document.getElementById('slipModalExternalLink');
-
-            // รองรับทั้งภาพจาก Google Drive Thumbnail และ URL ภาพทั่วไป
-            const slipSrc = order.slipPreviewUrl || order.slipUrl || 'https://placehold.co/540x760/F1F5F9/475569?text=%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9E%E0%B8%9A%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%AA%E0%B8%A5%E0%B8%B4%E0%B8%9B';
-            imgEl.onerror = function () {
-                this.onerror = null;
-                this.src = 'https://placehold.co/540x760/FEF2F2/991B1B?text=%E0%B9%82%E0%B8%AB%E0%B8%A5%E0%B8%94%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%AA%E0%B8%A5%E0%B8%B4%E0%B8%9B%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%88%0A%E0%B8%81%E0%B8%94%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%83%E0%B8%99+Google+Drive';
-            };
-            imgEl.src = slipSrc;
-
-            if (order.slipUrl && order.slipUrl.startsWith('http')) {
-                extLink.href = order.slipUrl;
-                extLink.classList.remove('hidden');
-            } else {
-                extLink.classList.add('hidden');
-            }
-
-            openModal('slipPopupModal');
-        }
-
-        function proceedFromSlipToSendModal() {
-            if (!adminState.selectedOrder) return;
-            const orderId = adminState.selectedOrder.orderId;
-            closeModal('slipPopupModal');
-            openSendEmailModal(orderId);
-        }
-
-        function requestRejectCurrentSlip() {
-            if (!adminState.selectedOrder) return;
-            const order = adminState.selectedOrder;
-
-            showConfirmModal({
-                title: 'แจ้งสถานะสลิปไม่ถูกต้อง',
-                message: `ต้องการเปลี่ยนสถานะคำสั่งซื้อ ${order.orderId} (${order.fullName}) เป็น "สลิปมีปัญหา" ใช่หรือไม่?`,
-                confirmText: 'ยืนยันสลิปมีปัญหา',
-                confirmBtnClass: 'bg-red-600 hover:bg-red-700',
-                showNoteInput: true,
-                onConfirm: async (reason) => {
-                    const noteText = reason || 'สลิปไม่ถูกต้องหรือไม่ชัดเจน กรุณาติดต่อเพจ WILD CHILD';
-                    await updateOrderStatus(order.orderId, 'REJECTED', noteText);
-                    closeModal('slipPopupModal');
-                }
-            });
-        }
-
-        async function updateOrderStatus(orderId, status, note) {
-            try {
-                if (!isGasConfigured()) {
-                    const target = getOrderById(orderId);
-                    if (target) {
-                        target.status = status;
-                        target.note = note;
-                        saveDemoStorage();
-                    }
-                } else {
-                    const res = await fetch(getGasUrl(), {
-                        method: 'POST',
-                        redirect: 'follow',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'adminUpdateOrderStatus',
-                            adminKey: adminState.adminKey,
-                            orderId,
-                            status,
-                            note
-                        })
-                    });
-                    const data = await res.json();
-                    if (!data.success) throw new Error(data.message || 'อัปเดตสถานะไม่สำเร็จ');
-                    await loadAdminDashboard(false);
-                    showToast('อัปเดตสถานะคำสั่งซื้อเรียบร้อยแล้ว');
-                    return;
-                }
-
-                renderDashboardStats();
-                renderOrdersList();
-                showToast('อัปเดตสถานะคำสั่งซื้อเรียบร้อยแล้ว');
-            } catch (err) {
-                showToast(`เกิดข้อผิดพลาด: ${err.message}`);
-            }
-        }
-
-        /**
-         * ======================================================================
-         * 7. ป๊อปอัปส่งหนังสือหลายรายการ + แถมไฟล์เพิ่ม + ใบเสร็จรับเงิน
-         * ======================================================================
-         */
-        function openSendEmailModal(orderId) {
-            const order = getOrderById(orderId);
-            if (!order) return;
-
-            adminState.selectedOrder = order;
-            adminState.extraOrderFiles = [];
-
-            document.getElementById('sendModalTitle').textContent = `ส่งหนังสือ: ${order.orderId}`;
-            document.getElementById('sendModalCustomer').textContent = order.fullName || '-';
-            document.getElementById('sendModalEmail').textContent = order.email || '-';
-            document.getElementById('sendModalPhoneAmount').textContent = `${order.phone || '-'} • ${order.amount || 199} บาท`;
-
-            document.getElementById('includeReceiptCheckbox').checked = true;
-            document.getElementById('adminEmailNoteInput').value = '';
-            document.getElementById('extraLinkFormBox').classList.add('hidden');
-            document.getElementById('sendEmailAlert').classList.add('hidden');
-
-            renderSendModalChecklist();
-            renderExtraOrderFilesList();
-            openModal('sendEmailModal');
-        }
-
-        function getCategoryBadge(category) {
-            if (category === 'MAIN') {
-                return '<span class="px-2 py-0.5 rounded-md bg-ocean-100 text-ocean-800 text-[10px] font-bold">หนังสือหลัก</span>';
-            }
-            if (category === 'BONUS') {
-                return '<span class="px-2 py-0.5 rounded-md bg-sunny-100 text-amber-800 text-[10px] font-bold">ของแถมฟรี</span>';
-            }
-            return '<span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-bold">เอกสารพิเศษ</span>';
-        }
-
-        function renderSendModalChecklist() {
-            const container = document.getElementById('sendModalFileChecklist');
-            container.innerHTML = '';
-
-            if (adminState.bookFiles.length === 0) {
-                container.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">
-                        ยังไม่มีไฟล์หนังสือในคลัง กรุณาไปที่แท็บ "คลังไฟล์หนังสือ" เพื่อเพิ่มไฟล์ก่อน หรือแนบไฟล์แถมด้านล่างนี้
-                    </div>
-                `;
-                return;
-            }
-
-            adminState.bookFiles.forEach(file => {
-                const label = document.createElement('label');
-                label.className = 'flex items-start gap-3 p-3 rounded-2xl border-2 border-slate-200 hover:border-ocean-300 bg-white cursor-pointer transition-all select-none';
-                label.innerHTML = `
-                    <input
-                        type="checkbox"
-                        value="${escapeHtml(file.fileId)}"
-                        ${file.isDefault ? 'checked' : ''}
-                        class="send-book-checkbox mt-0.5 w-5 h-5 accent-coral-500 rounded shrink-0 cursor-pointer"
-                    >
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            ${getCategoryBadge(file.category)}
-                            <span class="text-xs sm:text-sm font-bold text-ocean-900">${escapeHtml(file.title)}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500 mt-0.5 truncate">
-                            ${file.uploadMode === 'DRIVE_LINK' ? '🔗 ส่งเป็นลิงก์ Google Drive' : '📎 แนบไฟล์ PDF อัตโนมัติ (หรือลิงก์หากไฟล์ใหญ่)'} • ${escapeHtml(file.sizeLabel || file.fileName || '')}
-                        </p>
-                    </div>
-                `;
-                container.appendChild(label);
-            });
-        }
-
-        // แนบไฟล์แถมพิเศษสดๆ เฉพาะออเดอร์นี้
-        document.getElementById('extraOrderFileInput').addEventListener('change', function () {
-            const file = this.files && this.files[0];
-            if (!file) return;
-
-            if (file.size > 18 * 1024 * 1024) {
-                showSendEmailAlert('ไฟล์ที่แนบมีขนาดเกิน 18MB แนะนำให้อัปโหลดขึ้น Google Drive แล้วกดปุ่ม "เพิ่มลิงก์แถมพิเศษ (Drive)" แทนครับ', 'warning');
-                this.value = '';
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const raw = String(e.target.result || '');
-                const base64 = raw.split(',')[1] || '';
-                adminState.extraOrderFiles.push({
-                    type: 'FILE',
-                    title: file.name,
-                    fileName: file.name,
-                    mimeType: file.type || 'application/pdf',
-                    fileBase64: base64,
-                    sizeLabel: `${(file.size / (1024 * 1024)).toFixed(2)} MB`
-                });
-                renderExtraOrderFilesList();
-                showToast(`เพิ่มไฟล์แถมพิเศษ "${file.name}" แล้ว`);
-            };
-            reader.readAsDataURL(file);
-            this.value = '';
-        });
-
-        function toggleExtraLinkBox() {
-            document.getElementById('extraLinkFormBox').classList.toggle('hidden');
-        }
-
-        function addExtraLinkToOrder() {
-            const title = document.getElementById('extraLinkTitleInput').value.trim();
-            const url = document.getElementById('extraLinkUrlInput').value.trim();
-
-            if (!title || !url || !url.startsWith('http')) {
-                showSendEmailAlert('กรุณากรอกชื่อเอกสารแถมและลิงก์ URL (ขึ้นต้นด้วย https://) ให้ครบถ้วน', 'error');
-                return;
-            }
-
-            adminState.extraOrderFiles.push({
-                type: 'LINK',
-                title,
-                driveUrl: url,
-                sizeLabel: 'ลิงก์ดาวน์โหลดพิเศษ'
-            });
-
-            document.getElementById('extraLinkTitleInput').value = '';
-            document.getElementById('extraLinkUrlInput').value = '';
-            document.getElementById('extraLinkFormBox').classList.add('hidden');
-            document.getElementById('sendEmailAlert').classList.add('hidden');
-            renderExtraOrderFilesList();
-        }
-
-        function removeExtraOrderFile(index) {
-            adminState.extraOrderFiles.splice(index, 1);
-            renderExtraOrderFilesList();
-        }
-
-        function renderExtraOrderFilesList() {
-            const list = document.getElementById('extraOrderFilesList');
-            list.innerHTML = '';
-
-            if (adminState.extraOrderFiles.length === 0) {
-                list.innerHTML = '<p class="text-[11px] text-amber-800/75 text-center py-1">ยังไม่มีไฟล์แถมพิเศษเฉพาะออเดอร์นี้</p>';
-                return;
-            }
-
-            adminState.extraOrderFiles.forEach((item, idx) => {
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs';
-                row.innerHTML = `
-                    <div class="min-w-0">
-                        <span class="font-bold text-ocean-900 block truncate">${item.type === 'LINK' ? '🔗' : '📎'} ${escapeHtml(item.title)}</span>
-                        <span class="text-[10px] text-slate-500">${escapeHtml(item.sizeLabel)}</span>
-                    </div>
-                    <button type="button" onclick="removeExtraOrderFile(${idx})" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 font-bold shrink-0">ลบ</button>
-                `;
-                list.appendChild(row);
-            });
-        }
-
-        function showSendEmailAlert(msg, type = 'error') {
-            const box = document.getElementById('sendEmailAlert');
-            box.className = 'p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold';
-            if (type === 'warning') {
-                box.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
-            } else {
-                box.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
-            }
-            box.textContent = msg;
-        }
-
-        // ดูตัวอย่างใบเสร็จรับเงินก่อนกดส่ง
+// ... existing code ... -->
         function openReceiptPreview() {
             const order = adminState.selectedOrder;
             if (!order) return;
 
             const receiptNo = order.receiptNo || order.orderId.replace('WC-', 'RC-');
+            const logoObj = adminState.promoImages ? adminState.promoImages.siteLogo : null;
             const checkedIds = Array.from(document.querySelectorAll('.send-book-checkbox:checked')).map(cb => cb.value);
             const selectedTitles = adminState.bookFiles
                 .filter(f => checkedIds.includes(f.fileId))
@@ -1666,9 +1210,12 @@
 
             document.getElementById('receiptPreviewBody').innerHTML = `
                 <div class="flex justify-between pb-2.5 border-b border-slate-100">
-                    <div>
-                        <p class="font-extrabold text-ocean-900">เพจ WILD CHILD</p>
-                        <p class="text-[11px] text-slate-500">จำหน่ายหนังสืออีบุ๊คเพื่อผู้ปกครอง</p>
+                    <div class="flex items-center gap-2.5">
+                        ${logoObj && logoObj.imageUrl ? `<img src="${escapeHtml(logoObj.imageUrl)}" alt="โลโก้" class="w-10 h-10 rounded-xl object-cover border border-orange-100 bg-white shrink-0">` : ''}
+                        <div>
+                            <p class="font-extrabold text-ocean-900">เพจ WILD CHILD</p>
+                            <p class="text-[11px] text-slate-500">จำหน่ายหนังสืออีบุ๊คเพื่อผู้ปกครอง</p>
+                        </div>
                     </div>
                     <div class="text-right">
                         <p class="text-[11px] text-slate-400">เลขที่ใบเสร็จ</p>
@@ -2069,108 +1616,75 @@
         }
 
         /**
-         * ======================================================================
-         * 8.5 จัดการตั้งค่าบัญชีรับเงิน & ภาพประชาสัมพันธ์ (เก็บใน Google Drive) (Tab 3)
-         * ======================================================================
+         * นำภาพโลโก้ไปแสดงบนแท็บเบราว์เซอร์ (Favicon), หน้าล็อกอิน และแถบด้านบนของหน้าแอดมิน
          */
-        function renderPaymentConfigForm() {
-            const cfg = adminState.paymentConfig || {};
-            const bankEl = document.getElementById('adminBankNameInput');
-            const nameEl = document.getElementById('adminAccountNameInput');
-            const numEl = document.getElementById('adminAccountNumberInput');
-            const updEl = document.getElementById('paymentConfigUpdatedText');
+        function applyAdminSiteLogo(logoObj) {
+            const favicon = document.getElementById('dynamicFavicon');
+            const appleIcon = document.getElementById('dynamicAppleIcon');
+            const pairs = [
+                { img: document.getElementById('adminLoginLogoImg'), fb: document.getElementById('adminLoginLogoFallback') },
+                { img: document.getElementById('adminHeaderLogoImg'), fb: document.getElementById('adminHeaderLogoFallback') }
+            ];
 
-            if (bankEl) bankEl.value = cfg.bankName || 'ธนาคารกสิกรไทย';
-            if (nameEl) nameEl.value = cfg.accountName || 'เพจ WILD CHILD';
-            if (numEl) numEl.value = cfg.accountNumber || '046-3-28420-2';
-            if (updEl) {
-                updEl.textContent = cfg.updatedAt
-                    ? `อัปเดตล่าสุดเมื่อ: ${cfg.updatedAt}`
-                    : 'ข้อมูลนี้จะถูกนำไปแสดงในหน้าสั่งซื้อ order.html อัตโนมัติ';
-            }
-        }
-
-        function showPaymentConfigAlert(msg, type = 'error') {
-            const box = document.getElementById('paymentConfigAlert');
-            if (!box) return;
-            box.className = 'p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold';
-            if (type === 'success') {
-                box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
-            } else {
-                box.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
-            }
-            box.textContent = msg;
-        }
-
-        document.getElementById('adminPaymentConfigForm').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const alertBox = document.getElementById('paymentConfigAlert');
-            if (alertBox) alertBox.classList.add('hidden');
-
-            const bankName = document.getElementById('adminBankNameInput').value.trim();
-            const accountName = document.getElementById('adminAccountNameInput').value.trim();
-            const accountNumber = document.getElementById('adminAccountNumberInput').value.trim();
-
-            if (!bankName || !accountName || !accountNumber) {
-                showPaymentConfigAlert('กรุณากรอก ธนาคาร/ช่องทาง, ชื่อบัญชี และเลขบัญชี/พร้อมเพย์ ให้ครบทุกช่อง', 'error');
+            if (!logoObj || !logoObj.imageUrl) {
+                if (favicon) favicon.href = '';
+                if (appleIcon) appleIcon.href = '';
+                pairs.forEach(p => {
+                    if (p.img) { p.img.src = ''; p.img.classList.add('hidden'); }
+                    if (p.fb) p.fb.classList.remove('hidden');
+                });
                 return;
             }
 
-            const btn = document.getElementById('savePaymentConfigBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<span>⏳ กำลังบันทึกข้อมูลบัญชี...</span>';
+            const iconUrl = logoObj.imageUrl.includes('sz=w1200')
+                ? logoObj.imageUrl.replace('sz=w1200', 'sz=w256')
+                : logoObj.imageUrl;
+            if (favicon) favicon.href = iconUrl;
+            if (appleIcon) appleIcon.href = iconUrl;
+
+            pairs.forEach(p => {
+                if (!p.img) return;
+                delete p.img.dataset.fb;
+                p.img.onload = function () {
+                    this.classList.remove('hidden');
+                    if (p.fb) p.fb.classList.add('hidden');
+                };
+                p.img.onerror = function () {
+                    if (logoObj.fallbackUrl && !this.dataset.fb) {
+                        this.dataset.fb = '1';
+                        this.src = logoObj.fallbackUrl;
+                    } else {
+                        this.classList.add('hidden');
+                        if (p.fb) p.fb.classList.remove('hidden');
+                    }
+                };
+                p.img.src = logoObj.imageUrl;
+            });
+        }
+
+        async function loadPublicLogoForAdminScreen() {
+            try {
+                const cached = JSON.parse(localStorage.getItem('wildchild_promo_images_cache') || 'null');
+                if (cached && cached.siteLogo) applyAdminSiteLogo(cached.siteLogo);
+            } catch (e) {}
 
             try {
                 if (!isGasConfigured()) {
-                    await new Promise(r => setTimeout(r, 400));
-                    adminState.paymentConfig = {
-                        bankName,
-                        accountName,
-                        accountNumber,
-                        updatedAt: formatThaiDateTime()
-                    };
-                    saveDemoStorage();
-                } else {
-                    const res = await fetch(getGasUrl(), {
-                        method: 'POST',
-                        redirect: 'follow',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'adminSavePaymentConfig',
-                            adminKey: adminState.adminKey,
-                            bankName,
-                            accountName,
-                            accountNumber
-                        })
-                    });
-                    const data = await res.json();
-                    if (!data.success) throw new Error(data.message || 'บันทึกข้อมูลบัญชีไม่สำเร็จ');
-                    adminState.paymentConfig = data.paymentConfig || {
-                        bankName,
-                        accountName,
-                        accountNumber,
-                        updatedAt: formatThaiDateTime()
-                    };
+                    const demoPromo = JSON.parse(localStorage.getItem('wildchild_demo_promo_images') || 'null');
+                    if (demoPromo && demoPromo.siteLogo) applyAdminSiteLogo(demoPromo.siteLogo);
+                    return;
                 }
+                const res = await fetch(`${getGasUrl()}?action=getPromoImages`, { method: 'GET', redirect: 'follow' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.success && data.images) {
+                    if (data.images.siteLogo) applyAdminSiteLogo(data.images.siteLogo);
+                    try { localStorage.setItem('wildchild_promo_images_cache', JSON.stringify(data.images)); } catch (e) {}
+                }
+            } catch (err) {}
+        }
 
-                // อัปเดตแคชในเบราว์เซอร์เพื่อให้เปิดหน้า order.html แล้วเห็นทันที
-                try {
-                    localStorage.setItem('wildchild_payment_config_cache', JSON.stringify(adminState.paymentConfig));
-                } catch (e) {}
-
-                renderPaymentConfigForm();
-                showPaymentConfigAlert('✓ บันทึกข้อมูลบัญชีรับเงินเรียบร้อยแล้ว! หน้าสั่งซื้อจะอัปเดตเป็นข้อมูลใหม่ทันที', 'success');
-                showToast('บันทึกข้อมูลบัญชีรับเงินเรียบร้อยแล้ว');
-            } catch (err) {
-                console.error('Save payment config error:', err);
-                showPaymentConfigAlert(`เกิดข้อผิดพลาด: ${err.message}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<span>💾 บันทึกข้อมูลบัญชีรับเงิน</span>';
-            }
-        });
-
-        function compressPromoImage(file, maxDimension = 1400, quality = 0.86) {
+        function compressPromoImage(file, maxDimension = 1400, quality = 0.86, preserveAlpha = false) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์ภาพได้'));
@@ -2199,15 +1713,19 @@
                         canvas.width = width;
                         canvas.height = height;
                         const ctx = canvas.getContext('2d');
-                        ctx.fillStyle = '#FFFFFF';
-                        ctx.fillRect(0, 0, width, height);
+                        const keepPng = preserveAlpha && (file.type === 'image/png' || file.type === 'image/webp');
+                        if (!keepPng) {
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillRect(0, 0, width, height);
+                        }
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        const outputMime = keepPng ? 'image/png' : 'image/jpeg';
+                        const dataUrl = keepPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
                         resolve({
                             dataUrl,
                             base64: dataUrl.split(',')[1] || '',
-                            mimeType: 'image/jpeg'
+                            mimeType: outputMime
                         });
                     };
                     img.src = event.target.result;
@@ -2343,7 +1861,8 @@
             if (btnLabel) btnLabel.innerHTML = '<span>⏳ กำลังอัปโหลดเข้า Drive...</span>';
 
             try {
-                const compressed = await compressPromoImage(file);
+                const isLogo = slotKey === 'siteLogo';
+                const compressed = await compressPromoImage(file, isLogo ? 512 : 1400, 0.88, isLogo);
 
                 if (!isGasConfigured()) {
                     await new Promise(r => setTimeout(r, 500));
@@ -2378,7 +1897,11 @@
 
                 renderDashboardStats();
                 renderPromoImagesManager();
-                showToast('บันทึกภาพลง Google Drive และอัปเดตหน้าประชาสัมพันธ์เรียบร้อยแล้ว!');
+                if (slotKey === 'siteLogo') applyAdminSiteLogo(adminState.promoImages.siteLogo);
+                try {
+                    localStorage.setItem('wildchild_promo_images_cache', JSON.stringify(adminState.promoImages || {}));
+                } catch (e) {}
+                showToast('บันทึกภาพลง Google Drive และอัปเดตหน้าเว็บเรียบร้อยแล้ว!');
             } catch (err) {
                 console.error('Upload promo image error:', err);
                 showToast(`อัปโหลดไม่สำเร็จ: ${err.message}`);
@@ -2428,7 +1951,11 @@
 
                 renderDashboardStats();
                 renderPromoImagesManager();
-                showToast('บันทึกลิงก์ภาพประชาสัมพันธ์เรียบร้อยแล้ว!');
+                if (slotKey === 'siteLogo') applyAdminSiteLogo(adminState.promoImages.siteLogo);
+                try {
+                    localStorage.setItem('wildchild_promo_images_cache', JSON.stringify(adminState.promoImages || {}));
+                } catch (e) {}
+                showToast('บันทึกลิงก์ภาพเรียบร้อยแล้ว!');
             } catch (err) {
                 showToast(`เกิดข้อผิดพลาด: ${err.message}`);
             }
@@ -2463,6 +1990,10 @@
                         }
                         renderDashboardStats();
                         renderPromoImagesManager();
+                        if (slotKey === 'siteLogo') applyAdminSiteLogo(null);
+                        try {
+                            localStorage.setItem('wildchild_promo_images_cache', JSON.stringify(adminState.promoImages || {}));
+                        } catch (e) {}
                         showToast('รีเซ็ตภาพประชาสัมพันธ์เรียบร้อยแล้ว');
                     } catch (err) {
                         showToast(`เกิดข้อผิดพลาด: ${err.message}`);
@@ -2477,6 +2008,8 @@
          * ======================================================================
          */
         window.addEventListener('DOMContentLoaded', () => {
+            loadPublicLogoForAdminScreen();
+
             if (!isGasConfigured()) {
                 document.getElementById('demoLoginHint').classList.remove('hidden');
             }
