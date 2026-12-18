@@ -649,18 +649,18 @@
         /**
          * ======================================================================
          * 1. ตั้งค่าการเชื่อมต่อ Google Apps Script Web App URL
-         * ======================================================================
-         * เมื่อ Deploy ไฟล์ code.gs แล้ว ให้นำลิงก์ /exec มาใส่ตรงนี้
-         */
-        const GAS_WEB_APP_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
-
-        // รหัสผ่านสำหรับโหมดทดลอง (เมื่อเชื่อม GAS จริง ระบบจะใช้รหัสที่ตั้งไว้ใน code.gs)
-        const DEMO_ADMIN_PASSWORD = 'wildchild199';
+        function getGasUrl() {
+            return String(GAS_WEB_APP_URL || '').trim();
+        }
 
         function isGasConfigured() {
+            const url = getGasUrl();
+            // รองรับทั้งบัญชี Gmail ทั่วไป (/macros/s/...) และ Google Workspace (/a/macros/.../s/...)
             return Boolean(
-                GAS_WEB_APP_URL &&
-                GAS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')
+                url &&
+                url !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL' &&
+                url.startsWith('https://script.google.com/') &&
+                url.includes('/exec')
             );
         }
 
@@ -907,8 +907,9 @@
                     }
                     adminState.adminKey = password;
                 } else {
-                    const res = await fetch(GAS_WEB_APP_URL, {
+                    const res = await fetch(getGasUrl(), {
                         method: 'POST',
+                        redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({ action: 'adminVerifyLogin', adminKey: password })
                     });
@@ -968,8 +969,8 @@
                     adminState.orders = demoData.orders;
                     adminState.bookFiles = demoData.files;
                 } else {
-                    const url = `${GAS_WEB_APP_URL}?action=adminGetData&adminKey=${encodeURIComponent(adminState.adminKey)}`;
-                    const response = await fetch(url, { method: 'GET' });
+                    const url = `${getGasUrl()}?action=adminGetData&adminKey=${encodeURIComponent(adminState.adminKey)}`;
+                    const response = await fetch(url, { method: 'GET', redirect: 'follow' });
                     if (!response.ok) throw new Error('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
 
                     const data = await response.json();
@@ -1265,8 +1266,9 @@
                         saveDemoStorage();
                     }
                 } else {
-                    const res = await fetch(GAS_WEB_APP_URL, {
+                    const res = await fetch(getGasUrl(), {
                         method: 'POST',
+                        redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             action: 'adminUpdateOrderStatus',
@@ -1553,8 +1555,9 @@
                     closeModal('sendEmailModal');
                     showToast(`(Demo) ส่งอีบุ๊ค ${chosenTitles.length} ไฟล์ + ใบเสร็จไปยัง ${order.email} สำเร็จ!`);
                 } else {
-                    const response = await fetch(GAS_WEB_APP_URL, {
+                    const response = await fetch(getGasUrl(), {
                         method: 'POST',
+                        redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             action: 'adminSendOrderEmail',
@@ -1706,8 +1709,9 @@
                     });
                     saveDemoStorage();
                 } else {
-                    const res = await fetch(GAS_WEB_APP_URL, {
+                    const res = await fetch(getGasUrl(), {
                         method: 'POST',
+                        redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             action: 'adminUploadBookFile',
@@ -1816,8 +1820,9 @@
                     renderBookLibrary();
                     showToast(nextDefault ? 'ตั้งเป็นไฟล์ส่งอัตโนมัติแล้ว' : 'ยกเลิกการส่งอัตโนมัติแล้ว');
                 } else {
-                    const res = await fetch(GAS_WEB_APP_URL, {
+                    const res = await fetch(getGasUrl(), {
                         method: 'POST',
+                        redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             action: 'adminToggleBookDefault',
@@ -1852,8 +1857,9 @@
                             renderBookLibrary();
                             showToast('ลบไฟล์ออกจากคลังแล้ว');
                         } else {
-                            const res = await fetch(GAS_WEB_APP_URL, {
+                            const res = await fetch(getGasUrl(), {
                                 method: 'POST',
+                                redirect: 'follow',
                                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                                 body: JSON.stringify({
                                     action: 'adminDeleteBookFile',
